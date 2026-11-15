@@ -1,0 +1,6 @@
+topic,joke_score,comparison_score,joke_ranked_higher,comparison_labeled_humorous
+Child safety lid,0.859657,0.563125,True,True
+Checking a pulse,0.678075,0.582705,True,True
+God and punishment,0.870412,0.498822,True,False
+Being sober,0.720380,0.466708,True,False
+Microsoft Authenticator,0.818219,0.392363,True,False
