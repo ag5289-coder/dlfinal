@@ -14,7 +14,7 @@ We used HaHackathon Task 1a, which has human humor labels. We trained on 8,000 e
 | DistilBERT, full fine-tuning (mean of 3 seeds) | 92.3% | 0.938 |
 | DistilBERT, LoRA r=8 (mean of 3 seeds) | 91.4% | 0.930 |
 
-Our Naive Bayes result is close to the 0.884 F1 reported for the linear baseline in [Table 5 of the HaHackathon paper](https://aclanthology.org/2021.semeval-1.9.pdf). The baseline scores are in [results/benchmark.csv](results/benchmark.csv). The transformer scores are in [results/transformer_results](results/transformer_results/).
+Our Naive Bayes result is close to the 0.884 F1 reported for the linear baseline in [Table 5 of the HaHackathon paper](https://aclanthology.org/2021.semeval-1.9.pdf). The baseline scores are in [results/benchmark.csv](results/benchmark.csv). The transformer scores are in [results/transformer_results](results/transformer_results/) and the extra analyses (predictions, confidence intervals, learning curve, rank sweep) are in [results/transformer_results_extended](results/transformer_results_extended/).
 
 ## Fine-tuning a small transformer
 
@@ -29,6 +29,52 @@ We fine-tuned `distilbert-base-uncased` (67M parameters) in two ways, as taught 
 - Fine-tuning beats the best bag-of-words model by about 8 accuracy points and 6.6 humor-F1 points. That is much larger than the spread across seeds (0.0003 humor F1 for full fine-tuning, 0.002 for LoRA).
 - LoRA comes within about 1 point of full fine-tuning while training 1.1% of the parameters. With 1,000 test examples, the sampling noise is also about 1 point, so we don't read the gap between the two as a real difference.
 - We did not tune learning rates or epochs. The results are for one dataset of short, crowd-labeled texts.
+
+### Is the improvement real?
+
+We bootstrapped the test set (2,000 resamples) and ran McNemar's exact test on the paired predictions (seed 0 shown; the other seeds agree).
+
+| Comparison | Accuracy difference | 95% CI | p-value |
+| --- | ---: | --- | ---: |
+| Full fine-tuning vs Naive Bayes | +8.3 points | 6.1 to 10.7 | < 0.001 |
+| LoRA vs Naive Bayes | +7.4 points | 5.2 to 9.7 | < 0.001 |
+| Full fine-tuning vs TF-IDF logistic regression | +9.3 points | 7.0 to 11.7 | < 0.001 |
+| Full fine-tuning vs LoRA | +0.9 points | −0.4 to 2.2 | 0.23 |
+
+Full fine-tuning is right on 115 test examples where Naive Bayes is wrong, and wrong on 32 where Naive Bayes is right. The gap between full fine-tuning and LoRA is not statistically distinguishable (p between 0.13 and 0.28 across the three seeds).
+
+### Learning curve
+
+Test accuracy when training on a subset of the 8,000 training examples (2 seeds for the transformers below 8,000).
+
+| Training examples | Full fine-tuning | LoRA | Naive Bayes | TF-IDF logistic |
+| ---: | ---: | ---: | ---: | ---: |
+| 250 | 0.820 | 0.839 | 0.761 | 0.713 |
+| 500 | 0.847 | 0.856 | 0.786 | 0.757 |
+| 1,000 | 0.868 | 0.877 | 0.812 | 0.777 |
+| 2,000 | 0.895 | 0.884 | 0.809 | 0.807 |
+| 8,000 | 0.923 | 0.914 | 0.840 | 0.830 |
+
+DistilBERT trained on 250 examples scores about the same as or above the bag-of-words models trained on 2,000. The bag-of-words models level off, while the transformers keep improving. LoRA is level with or slightly ahead of full fine-tuning at small sizes. The differences of about one point are within test-set noise, so we don't claim more than that. See [the plot](results/transformer_results_extended/transformer_learning_curve.png).
+
+### LoRA rank
+
+We varied the LoRA rank with `lora_alpha = 4r`, one seed per rank.
+
+| Rank r | Trainable parameters | Accuracy | Humor F1 |
+| ---: | ---: | ---: | ---: |
+| 1 | 610,562 | 0.892 | 0.911 |
+| 2 | 628,994 | 0.904 | 0.920 |
+| 4 | 665,858 | 0.903 | 0.920 |
+| 8 | 739,586 | 0.914 | 0.930 |
+| 16 | 887,042 | 0.911 | 0.927 |
+| 32 | 1,181,954 | 0.918 | 0.933 |
+
+Accuracy rises up to about r = 8 and then levels off. Most of the trainable parameters are the new classification head (about 590k), not the adapter. See [the plot](results/transformer_results_extended/transformer_rank_sweep.png).
+
+### Where it still fails
+
+[`transformer_confident_errors.csv`](results/transformer_results_extended/transformer_confident_errors.csv) lists the 50 test examples where the full model is most confidently wrong, next to the Naive Bayes score. Many of the confident false positives are casual, opinionated or social-media-style texts that annotators labeled non-humorous, and Naive Bayes makes most of the same mistakes. Some of the labels may be noisy. In our five joke/ordinary pairs (written by us as a demo, not an evaluation), the fine-tuned model separated the joke from the ordinary sentence well for two topics. It still scored the ordinary "coffee" and "phone" sentences above 0.9. See [the pair scores](results/transformer_results_extended/transformer_pilot_pairs.csv).
 
 The notebook is [code/finetune_transformer.ipynb](code/finetune_transformer.ipynb). It is written for Google Colab with a GPU. Upload `train.csv`, `dev.csv` and `test.csv` from `data/raw/` when it asks.
 
