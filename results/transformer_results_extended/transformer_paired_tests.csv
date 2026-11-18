@@ -1,0 +1,7 @@
+A,B,accuracy difference (A - B),95% CI of difference,only A right,only B right,McNemar p-value
+full (seed 0),naive_bayes,0.083,0.061 to 0.107,115,32,0.0
+lora (seed 0),naive_bayes,0.074,0.052 to 0.097,116,42,0.0
+full (seed 0),tfidf_logistic,0.093,0.070 to 0.117,125,32,0.0
+full (seed 0),lora (seed 0),0.009,-0.004 to 0.022,27,18,0.2327
+full (seed 1),lora (seed 1),0.008,-0.004 to 0.022,25,17,0.28
+full (seed 2),lora (seed 2),0.011,-0.002 to 0.024,27,16,0.1263

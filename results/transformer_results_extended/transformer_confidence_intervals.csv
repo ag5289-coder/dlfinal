@@ -1,0 +1,5 @@
+model,accuracy,accuracy 95% CI,humor F1,humor F1 95% CI
+naive_bayes,0.84,0.816 to 0.862,0.872,0.852 to 0.891
+tfidf_logistic,0.83,0.806 to 0.854,0.865,0.845 to 0.885
+full (seed 0),0.923,0.906 to 0.939,0.938,0.924 to 0.951
+lora (seed 0),0.914,0.897 to 0.931,0.93,0.914 to 0.944

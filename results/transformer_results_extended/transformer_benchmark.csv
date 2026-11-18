@@ -1,0 +1,3 @@
+model,accuracy,humor_f1,macro_f1,spread (std over seeds)
+distilbert full fine-tuning,0.923,0.9379,0.9183,humor F1 0.0003
+distilbert LoRA (r=8),0.9137,0.9301,0.9086,humor F1 0.0020
