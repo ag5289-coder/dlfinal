@@ -1,0 +1,5 @@
+model,params,dev_humor_f1,test_accuracy,acc_ci_lo,acc_ci_hi,test_humor_f1,f1_ci_lo,f1_ci_hi
+naive_bayes_dev_tuned,"{'alpha': 0.3, 'ngram': 2}",0.8748,0.878,0.857,0.898,0.9013,0.8825,0.9182
+tfidf_logistic_dev_tuned,"{'C': 3, 'ngram': 1}",0.8619,0.817,0.793,0.84,0.8525,0.8305,0.8731
+length_only,chars+words,0.783,0.699,0.671,0.727,0.7897,0.7663,0.8125
+majority,-,0.7745,0.615,0.584,0.643,0.7616,0.7374,0.7827
