@@ -72,6 +72,24 @@ We varied the LoRA rank with `lora_alpha = 4r`, one seed per rank.
 
 Accuracy rises up to about r = 8 and then levels off. Most of the trainable parameters are the new classification head (about 590k), not the adapter. See [the plot](results/transformer_results_extended/transformer_rank_sweep.png).
 
+### Did the learning rates matter?
+
+We tried four learning rates for full fine-tuning and five for LoRA (2 seeds each) and chose each method's best by dev humor F1, not by test accuracy.
+
+| Method | Learning rate | Dev humor F1 | Test accuracy |
+| --- | ---: | ---: | ---: |
+| Full | 1e-5 | 0.914 | 0.916 |
+| Full | **2e-5** (default, chosen by dev) | 0.922 | 0.924 |
+| Full | 5e-5 | 0.915 | 0.911 |
+| Full | 1e-4 | 0.914 | 0.914 |
+| LoRA | 5e-5 | 0.884 | 0.894 |
+| LoRA | 1e-4 | 0.896 | 0.901 |
+| LoRA | 2e-4 (default) | 0.904 | 0.915 |
+| LoRA | 5e-4 | 0.913 | 0.913 |
+| LoRA | **1e-3** (chosen by dev) | 0.913 | 0.913 |
+
+Full fine-tuning is flat across the grid, and our default was already the best on dev. LoRA improves on dev at higher rates, but the dev-chosen rate gives the same test accuracy as the default (0.913 vs 0.915), and the dev scores at 5e-4 and 1e-3 are nearly equal. The gap between full fine-tuning and LoRA stays at about one point after tuning (+0.9 before, +1.1 after), so our result doesn't depend on the untuned learning rates. Files are in [results/transformer_results_extended2](results/transformer_results_extended2/).
+
 ### Where it still fails
 
 [`transformer_confident_errors.csv`](results/transformer_results_extended/transformer_confident_errors.csv) lists the 50 test examples where the full model is most confidently wrong, next to the Naive Bayes score. Many of the confident false positives are casual, opinionated or social-media-style texts that annotators labeled non-humorous, and Naive Bayes makes most of the same mistakes. Some of the labels may be noisy. In our five joke/ordinary pairs (written by us as a demo, not an evaluation), the fine-tuned model separated the joke from the ordinary sentence well for two topics. It still scored the ordinary "coffee" and "phone" sentences above 0.9. See [the pair scores](results/transformer_results_extended/transformer_pilot_pairs.csv).
