@@ -1,0 +1,101 @@
+model,direction,rank,ngram,weight
+logreg,humor,1,wife,8.222
+logreg,humor,2,my,7.511
+logreg,humor,3,why,5.681
+logreg,humor,4,fat,5.408
+logreg,humor,5,call,5.321
+logreg,humor,6,me,5.217
+logreg,humor,7,lady,4.199
+logreg,humor,8,what,4.002
+logreg,humor,9,girlfriend,3.924
+logreg,humor,10,said,3.648
+logreg,humor,11,difference,3.582
+logreg,humor,12,getting,3.375
+logreg,humor,13,fuck,3.244
+logreg,humor,14,did,3.095
+logreg,humor,15,bed,3.087
+logreg,humor,16,hear,3.08
+logreg,humor,17,guy,3.042
+logreg,humor,18,do,2.919
+logreg,humor,19,asian,2.889
+logreg,humor,20,says,2.887
+logreg,humor,21,having,2.837
+logreg,humor,22,joke,2.817
+logreg,humor,23,asked,2.781
+logreg,humor,24,apparently,2.776
+logreg,humor,25,jokes,2.682
+logreg,non-humor,1,health,-5.245
+logreg,non-humor,2,and,-4.23
+logreg,non-humor,3,matter,-4.225
+logreg,non-humor,4,episode,-3.954
+logreg,non-humor,5,love,-3.936
+logreg,non-humor,6,heart,-3.641
+logreg,non-humor,7,world,-3.592
+logreg,non-humor,8,loved,-3.335
+logreg,non-humor,9,truth,-3.321
+logreg,non-humor,10,mental,-3.185
+logreg,non-humor,11,spn,-3.148
+logreg,non-humor,12,you,-3.13
+logreg,non-humor,13,community,-3.085
+logreg,non-humor,14,for,-3.044
+logreg,non-humor,15,life,-2.994
+logreg,non-humor,16,or,-2.758
+logreg,non-humor,17,us,-2.74
+logreg,non-humor,18,dr,-2.709
+logreg,non-humor,19,we,-2.701
+logreg,non-humor,20,help,-2.682
+logreg,non-humor,21,important,-2.678
+logreg,non-humor,22,skin,-2.632
+logreg,non-humor,23,sheeran,-2.615
+logreg,non-humor,24,worth,-2.611
+logreg,non-humor,25,forget,-2.543
+naive_bayes,humor,1,you call,6.459
+naive_bayes,humor,2,why did,4.974
+naive_bayes,humor,3,replied,4.921
+naive_bayes,humor,4,husband,4.653
+naive_bayes,humor,5,apparently,4.554
+naive_bayes,humor,6,my wife,4.5
+naive_bayes,humor,7,take to,4.414
+naive_bayes,humor,8,cop,4.414
+naive_bayes,humor,9,rofl,4.384
+naive_bayes,humor,10,the doctor,4.32
+naive_bayes,humor,11,corny,4.32
+naive_bayes,humor,12,replies,4.32
+naive_bayes,humor,13,into bar,4.32
+naive_bayes,humor,14,walks into,4.286
+naive_bayes,humor,15,call an,4.251
+naive_bayes,humor,16,me no,4.215
+naive_bayes,humor,17,jew,4.178
+naive_bayes,humor,18,wife is,4.139
+naive_bayes,humor,19,asked my,4.099
+naive_bayes,humor,20,my son,4.099
+naive_bayes,humor,21,chick,4.099
+naive_bayes,humor,22,mama,4.099
+naive_bayes,humor,23,dick,4.057
+naive_bayes,humor,24,difference between,4.04
+naive_bayes,humor,25,the guy,4.013
+naive_bayes,non-humor,1,mental health,-5.53
+naive_bayes,non-humor,2,vitamin,-5.356
+naive_bayes,non-humor,3,black trans,-4.975
+naive_bayes,non-humor,4,ourselves,-4.806
+naive_bayes,non-humor,5,jnf,-4.69
+naive_bayes,non-humor,6,university,-4.648
+naive_bayes,non-humor,7,folx,-4.604
+naive_bayes,non-humor,8,okra,-4.51
+naive_bayes,non-humor,9,national,-4.51
+naive_bayes,non-humor,10,trauma,-4.51
+naive_bayes,non-humor,11,acne,-4.46
+naive_bayes,non-humor,12,this previous,-4.406
+naive_bayes,non-humor,13,matters,-4.35
+naive_bayes,non-humor,14,minds matter,-4.291
+naive_bayes,non-humor,15,black minds,-4.291
+naive_bayes,non-humor,16,essential,-4.291
+naive_bayes,non-humor,17,who you,-4.291
+naive_bayes,non-humor,18,researchers,-4.291
+naive_bayes,non-humor,19,estimated,-4.16
+naive_bayes,non-humor,20,by jnf,-4.16
+naive_bayes,non-humor,21,powered by,-4.16
+naive_bayes,non-humor,22,powered,-4.16
+naive_bayes,non-humor,23,of vitamin,-4.16
+naive_bayes,non-humor,24,to us,-4.16
+naive_bayes,non-humor,25,the brain,-4.16

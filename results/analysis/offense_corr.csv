@@ -1,0 +1,29 @@
+model,subset,n,spearman_rho,p
+naive_bayes_dev_tuned,all,1000,0.349,6.0418477174867394e-30
+naive_bayes_dev_tuned,humor only,615,0.179,8.279473641322658e-06
+naive_bayes_dev_tuned,non-humor only,385,-0.078,0.12509740461935323
+tfidf_logistic_dev_tuned,all,1000,0.39,1.0949385566237897e-37
+tfidf_logistic_dev_tuned,humor only,615,0.259,6.733929414541112e-11
+tfidf_logistic_dev_tuned,non-humor only,385,0.029,0.5726162811354543
+length_only,all,1000,0.094,0.0029052831734752696
+length_only,humor only,615,-0.002,0.9657359940735808
+length_only,non-humor only,385,-0.194,0.00013311350350366636
+distilbert_full_seed0,all,1000,0.412,2.534360205999829e-42
+distilbert_full_seed0,humor only,615,0.205,2.8316925645154174e-07
+distilbert_full_seed0,non-humor only,385,0.135,0.007890976979614267
+distilbert_full_mean3,all,1000,0.431,2.1378486066334186e-46
+distilbert_full_mean3,humor only,615,0.253,2.0506191395266507e-10
+distilbert_full_mean3,non-humor only,385,0.136,0.007648681043011486
+distilbert_lora_seed0,all,1000,0.401,6.425971364720071e-40
+distilbert_lora_seed0,humor only,615,0.163,5.1179625725292644e-05
+distilbert_lora_seed0,non-humor only,385,0.18,0.0003813936549015176
+distilbert_lora_mean3,all,1000,0.412,2.7244505701792423e-42
+distilbert_lora_mean3,humor only,615,0.188,2.5466796546998464e-06
+distilbert_lora_mean3,non-humor only,385,0.183,0.0002971310868739022
+naive_bayes_dev_tuned,"humor only, vs humor_rating",615,0.086,0.03256648904182858
+tfidf_logistic_dev_tuned,"humor only, vs humor_rating",615,0.052,0.19366285999846503
+length_only,"humor only, vs humor_rating",615,0.075,0.06378250193589773
+distilbert_full_seed0,"humor only, vs humor_rating",615,-0.019,0.64446784268612
+distilbert_full_mean3,"humor only, vs humor_rating",615,-0.001,0.9785649718181397
+distilbert_lora_seed0,"humor only, vs humor_rating",615,0.019,0.6387955468223779
+distilbert_lora_mean3,"humor only, vs humor_rating",615,0.014,0.732475792161859

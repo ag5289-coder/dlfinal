@@ -1,0 +1,6 @@
+A,B,acc_A,acc_B,diff,diff_ci_lo,diff_ci_hi,only_A_right,only_B_right,mcnemar_exact_p
+distilbert_full_mean3,naive_bayes_dev_tuned,0.924,0.878,0.046,0.025,0.068,86,40,0.0001
+distilbert_lora_mean3,naive_bayes_dev_tuned,0.916,0.878,0.038,0.016,0.061,86,48,0.0013
+distilbert_full_seed0,naive_bayes_dev_tuned,0.923,0.878,0.045,0.024,0.067,85,40,0.0001
+distilbert_lora_seed0,naive_bayes_dev_tuned,0.914,0.878,0.036,0.013,0.06,87,51,0.0028
+distilbert_full_mean3,distilbert_lora_mean3,0.924,0.916,0.008,-0.002,0.019,18,10,0.1849

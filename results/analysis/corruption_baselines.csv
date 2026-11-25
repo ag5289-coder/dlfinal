@@ -1,0 +1,11 @@
+model,corruption,accuracy,humor_f1
+naive_bayes_dev_tuned,original,0.878,0.901
+tfidf_logistic_dev_tuned,original,0.817,0.853
+naive_bayes_dev_tuned,shuffle_words,0.84,0.87
+tfidf_logistic_dev_tuned,shuffle_words,0.817,0.853
+naive_bayes_dev_tuned,first_half,0.798,0.84
+tfidf_logistic_dev_tuned,first_half,0.759,0.808
+naive_bayes_dev_tuned,last_half,0.814,0.849
+tfidf_logistic_dev_tuned,last_half,0.764,0.805
+naive_bayes_dev_tuned,strip_punct,0.864,0.89
+tfidf_logistic_dev_tuned,strip_punct,0.815,0.851

@@ -1,0 +1,29 @@
+model,subset,n_pairs,pairwise_acc
+naive_bayes_dev_tuned,all pairs,615,0.896
+naive_bayes_dev_tuned,top half by similarity,308,0.886
+naive_bayes_dev_tuned,length-matched (<30% diff),236,0.89
+naive_bayes_dev_tuned,similar AND length-matched,117,0.855
+tfidf_logistic_dev_tuned,all pairs,615,0.885
+tfidf_logistic_dev_tuned,top half by similarity,308,0.873
+tfidf_logistic_dev_tuned,length-matched (<30% diff),236,0.877
+tfidf_logistic_dev_tuned,similar AND length-matched,117,0.855
+length_only,all pairs,615,0.513
+length_only,top half by similarity,308,0.468
+length_only,length-matched (<30% diff),236,0.489
+length_only,similar AND length-matched,117,0.47
+distilbert_full_seed0,all pairs,615,0.964
+distilbert_full_seed0,top half by similarity,308,0.945
+distilbert_full_seed0,length-matched (<30% diff),236,0.958
+distilbert_full_seed0,similar AND length-matched,117,0.923
+distilbert_full_mean3,all pairs,615,0.963
+distilbert_full_mean3,top half by similarity,308,0.961
+distilbert_full_mean3,length-matched (<30% diff),236,0.949
+distilbert_full_mean3,similar AND length-matched,117,0.94
+distilbert_lora_seed0,all pairs,615,0.938
+distilbert_lora_seed0,top half by similarity,308,0.932
+distilbert_lora_seed0,length-matched (<30% diff),236,0.928
+distilbert_lora_seed0,similar AND length-matched,117,0.923
+distilbert_lora_mean3,all pairs,615,0.938
+distilbert_lora_mean3,top half by similarity,308,0.929
+distilbert_lora_mean3,length-matched (<30% diff),236,0.928
+distilbert_lora_mean3,similar AND length-matched,117,0.923
