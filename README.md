@@ -1,20 +1,25 @@
 # Can a model tell a joke from an ordinary sentence?
 
-We trained two classical models and fine-tuned a small transformer to predict whether a short text is humorous. Our follow-up question is whether the models can tell a joke apart from an ordinary sentence about the same topic. One example from our notebook is “The grocery store closes at nine.” The logistic regression model gave it a humor score of 0.647, above its 0.5 cutoff.
+We trained classical text models and fine-tuned a small transformer to predict whether a short text is humorous. The main question is whether fine-tuning a pretrained transformer beats well-tuned bag-of-words baselines, and how much of that gain is real. We also ran a few exploratory checks on what the models are using (see [What the models learn](#what-the-models-learn-exploratory)). These checks are descriptive and are not confirmatory tests.
 
 ## Data and results
 
-We used HaHackathon Task 1a, which has human humor labels. We trained on 8,000 examples and evaluated on the official 1,000-example test split. We used only the text as input.
+We used HaHackathon Task 1a, which has human humor labels. We trained on 8,000 examples and evaluated on the official 1,000-example test split. We used only the text as input. Hyperparameters of the tuned baselines and the best epoch of every transformer were chosen on the official `dev.csv` (1,000 examples), never on the test set.
 
-| Model | Accuracy | Humor F1 |
-| --- | ---: | ---: |
-| Always predicts humorous | 61.5% | 0.762 |
-| Bag-of-words Naive Bayes | 84.0% | 0.872 |
-| TF-IDF logistic regression | 83.0% | 0.865 |
-| DistilBERT, full fine-tuning (mean of 3 seeds) | 92.3% | 0.938 |
-| DistilBERT, LoRA r=8 (mean of 3 seeds) | 91.4% | 0.930 |
+| Model | Accuracy (95% CI) | Humor F1 |
+| --- | --- | ---: |
+| Always predicts humorous | 61.5% (58.4 to 64.3) | 0.762 |
+| Length only (characters and words) | 69.9% (67.1 to 72.7) | 0.790 |
+| Naive Bayes, default settings | 84.0% (81.6 to 86.2) | 0.872 |
+| TF-IDF logistic regression, default settings | 83.0% (80.6 to 85.4) | 0.865 |
+| Naive Bayes, tuned on dev (alpha 0.3, bigrams) | 87.8% (85.7 to 89.8) | 0.901 |
+| TF-IDF logistic regression, tuned on dev (C 3, unigrams) | 81.7% (79.3 to 84.0) | 0.853 |
+| DistilBERT, full fine-tuning (mean of 3 seeds) | 92.3% (90.6 to 93.9, seed 0) | 0.938 |
+| DistilBERT, LoRA r=8 (mean of 3 seeds) | 91.4% (89.7 to 93.1, seed 0) | 0.930 |
 
-Our Naive Bayes result is close to the 0.884 F1 reported for the linear baseline in [Table 5 of the HaHackathon paper](https://aclanthology.org/2021.semeval-1.9.pdf). The baseline scores are in [results/benchmark.csv](results/benchmark.csv). The transformer scores are in [results/transformer_results](results/transformer_results/) and the extra analyses (predictions, confidence intervals, learning curve, rank sweep) are in [results/transformer_results_extended](results/transformer_results_extended/).
+The strongest baseline is the dev-tuned Naive Bayes model. We report DistilBERT against it, not only against the default-settings models, because the default Naive Bayes understates what a bag-of-words model can do. Tuning helped Naive Bayes by about 4 points. Tuning did not help logistic regression on the test set (81.7% against 83.0%, well within the interval width). Confidence intervals are bootstrap intervals over the 1,000 test examples. A model that only looks at text length already reaches 69.9%, so length alone carries some signal.
+
+Our default Naive Bayes result is close to the 0.884 F1 reported for the linear baseline in [Table 5 of the HaHackathon paper](https://aclanthology.org/2021.semeval-1.9.pdf). The default baseline scores are in [results/benchmark.csv](results/benchmark.csv) and the tuned baselines are in [results/baselines_tuned.csv](results/baselines_tuned.csv) (script: [code/baselines_extra.py](code/baselines_extra.py)). The transformer scores are in [results/transformer_results](results/transformer_results/) and the extra analyses (predictions, confidence intervals, learning curve, rank sweep) are in [results/transformer_results_extended](results/transformer_results_extended/).
 
 ## Fine-tuning a small transformer
 
@@ -26,26 +31,27 @@ We fine-tuned `distilbert-base-uncased` (67M parameters) in two ways, as taught 
 | Saved model size | 267.8 MB | 3.0 MB |
 | Training time per run | about 66 s | about 34 s |
 
-- Fine-tuning beats the best bag-of-words model by about 8 accuracy points and 6.6 humor-F1 points. That is much larger than the spread across seeds (0.0003 humor F1 for full fine-tuning, 0.002 for LoRA).
-- LoRA comes within about 1 point of full fine-tuning while training 1.1% of the parameters. With 1,000 test examples, the sampling noise is also about 1 point, so we don't read the gap between the two as a real difference.
-- We did not tune learning rates or epochs. The results are for one dataset of short, crowd-labeled texts.
+- Fine-tuning beats the best bag-of-words model, the dev-tuned Naive Bayes, by about 4.5 accuracy points (full fine-tuning, seed 0: 92.3% against 87.8%, 95% CI 2.4 to 6.7) and 3.7 humor-F1 points. Against the default-settings Naive Bayes the gap is 8.3 points, but about half of that gap comes from the default baseline being untuned. The gain is much larger than the spread across seeds (0.0003 humor F1 for full fine-tuning, 0.002 for LoRA).
+- LoRA comes within about 1 point of full fine-tuning (0.6 points on average over five seeds) while training 1.1% of the parameters. With 1,000 test examples, the sampling noise is also about 1 point, so we don't read the gap between the two as a real difference.
+- The learning rate of each method was checked on dev (see [Did the learning rates matter?](#did-the-learning-rates-matter)). Epochs and batch size were also checked, one factor at a time (see [Epochs and batch size](#epochs-and-batch-size)). The main tables use three seeds per method (five in [More seeds](#more-seeds)); the results are for one dataset of short, crowd-labeled texts and a 1,000-example test set.
 
 ### Is the improvement real?
 
-We bootstrapped the test set (2,000 resamples) and ran McNemar's exact test on the paired predictions (seed 0 shown; the other seeds agree).
+We bootstrapped the test set and ran McNemar's exact test on the paired predictions (seed 0 shown; predictions averaged over the three seeds give +4.6 points, 95% CI 2.5 to 6.8, for full fine-tuning against the tuned Naive Bayes). Scores are in [results/analysis/paired_vs_tuned_nb.csv](results/analysis/paired_vs_tuned_nb.csv) and [the earlier paired tests](results/transformer_results_extended2/transformer_paired_tests.csv).
 
 | Comparison | Accuracy difference | 95% CI | p-value |
 | --- | ---: | --- | ---: |
-| Full fine-tuning vs Naive Bayes | +8.3 points | 6.1 to 10.7 | < 0.001 |
-| LoRA vs Naive Bayes | +7.4 points | 5.2 to 9.7 | < 0.001 |
-| Full fine-tuning vs TF-IDF logistic regression | +9.3 points | 7.0 to 11.7 | < 0.001 |
+| Full fine-tuning vs tuned Naive Bayes | +4.5 points | 2.4 to 6.7 | 0.0001 |
+| LoRA vs tuned Naive Bayes | +3.6 points | 1.3 to 6.0 | 0.003 |
+| Full fine-tuning vs default Naive Bayes | +8.3 points | 6.1 to 10.7 | < 0.001 |
+| Full fine-tuning vs default TF-IDF logistic regression | +9.3 points | 7.0 to 11.7 | < 0.001 |
 | Full fine-tuning vs LoRA | +0.9 points | −0.4 to 2.2 | 0.23 |
 
-Full fine-tuning is right on 115 test examples where Naive Bayes is wrong, and wrong on 32 where Naive Bayes is right. The gap between full fine-tuning and LoRA is not statistically distinguishable (p between 0.13 and 0.28 across the three seeds).
+Against the tuned Naive Bayes, full fine-tuning is right on 85 test examples where Naive Bayes is wrong, and wrong on 40 where Naive Bayes is right. The gap between full fine-tuning and LoRA is not statistically distinguishable (p between 0.13 and 0.28 across the three seeds). The bootstrap intervals and p-values treat the 1,000 test examples as independent draws and do not account for the choice of baseline or for seed-to-seed variation beyond what is shown, so we read them as rough guides.
 
 ### Learning curve
 
-Test accuracy when training on a subset of the 8,000 training examples (2 seeds for the transformers below 8,000).
+Test accuracy when training on a subset of the 8,000 training examples (2 seeds for the transformers below 8,000). The Naive Bayes and logistic regression columns use the default settings, not the dev-tuned ones, so the bag-of-words curves here are somewhat pessimistic (the tuned Naive Bayes gains about 4 points at 8,000 examples).
 
 | Training examples | Full fine-tuning | LoRA | Naive Bayes | TF-IDF logistic |
 | ---: | ---: | ---: | ---: | ---: |
@@ -55,52 +61,116 @@ Test accuracy when training on a subset of the 8,000 training examples (2 seeds 
 | 2,000 | 0.895 | 0.884 | 0.809 | 0.807 |
 | 8,000 | 0.923 | 0.914 | 0.840 | 0.830 |
 
-DistilBERT trained on 250 examples scores about the same as or above the bag-of-words models trained on 2,000. The bag-of-words models level off, while the transformers keep improving. LoRA is level with or slightly ahead of full fine-tuning at small sizes. The differences of about one point are within test-set noise, so we don't claim more than that. See [the plot](results/transformer_results_extended/transformer_learning_curve.png).
+DistilBERT trained on 250 examples scores about the same as or above the default bag-of-words models trained on 2,000. The default bag-of-words models level off, while the transformers keep improving. LoRA is level with or slightly ahead of full fine-tuning at small sizes. The differences of about one point are within test-set noise, so we don't claim more than that. See [the plot](results/transformer_results_extended/transformer_learning_curve.png).
+
+### More seeds
+
+The tables above use three seeds. We reran the default settings with five seeds ([results/extras_A](results/extras_A/), notebook [code/finetune_extras.ipynb](code/finetune_extras.ipynb)).
+
+| | Test accuracy (mean ± std, 5 seeds) | Humor F1 |
+| --- | ---: | ---: |
+| Full fine-tuning | 91.96% ± 0.47 | 0.935 |
+| LoRA, r = 8 | 91.38% ± 0.23 | 0.930 |
+
+The mean gap between full fine-tuning and LoRA is 0.6 points (std 0.5), with full ahead in 4 of the 5 seeds (the gap per seed is +0.9, +0.8, +1.1, −0.1 and +0.2 points). Over all five seeds the improvement over the dev-tuned Naive Bayes (87.8%) is about 4.2 points. We read full fine-tuning and LoRA as close, with full fine-tuning slightly ahead.
 
 ### LoRA rank
 
-We varied the LoRA rank with `lora_alpha = 4r`, one seed per rank.
+We varied the LoRA rank with `lora_alpha = 4r`, three seeds per rank (mean accuracy ± std).
 
 | Rank r | Trainable parameters | Accuracy | Humor F1 |
 | ---: | ---: | ---: | ---: |
-| 1 | 610,562 | 0.892 | 0.911 |
-| 2 | 628,994 | 0.904 | 0.920 |
-| 4 | 665,858 | 0.903 | 0.920 |
-| 8 | 739,586 | 0.914 | 0.930 |
-| 16 | 887,042 | 0.911 | 0.927 |
-| 32 | 1,181,954 | 0.918 | 0.933 |
+| 1 | 610,562 | 0.895 ± 0.006 | 0.915 |
+| 2 | 628,994 | 0.906 ± 0.003 | 0.923 |
+| 4 | 665,858 | 0.907 ± 0.004 | 0.924 |
+| 8 | 739,586 | 0.914 ± 0.003 | 0.930 |
+| 16 | 887,042 | 0.917 ± 0.006 | 0.933 |
+| 32 | 1,181,954 | 0.911 ± 0.006 | 0.928 |
 
-Accuracy rises up to about r = 8 and then levels off. Most of the trainable parameters are the new classification head (about 590k), not the adapter. See [the plot](results/transformer_results_extended/transformer_rank_sweep.png).
+Rank 1 is about 2 points lower. From r = 8 up the differences are within noise. Most of the trainable parameters are the new classification head (about 590k), not the adapter. See [the plot](results/extras_A/extras_rank_sweep_3seeds.png) and [the data](results/extras_A/extras_rank_sweep_3seeds.csv).
 
 ### Did the learning rates matter?
 
-We tried four learning rates for full fine-tuning and five for LoRA (2 seeds each) and chose each method's best by dev humor F1, not by test accuracy.
+We tried four learning rates for full fine-tuning and five for LoRA (3 seeds each) and chose each method's best by dev humor F1, not by test accuracy.
 
 | Method | Learning rate | Dev humor F1 | Test accuracy |
 | --- | ---: | ---: | ---: |
-| Full | 1e-5 | 0.914 | 0.916 |
-| Full | **2e-5** (default, chosen by dev) | 0.922 | 0.924 |
-| Full | 5e-5 | 0.915 | 0.911 |
-| Full | 1e-4 | 0.914 | 0.914 |
-| LoRA | 5e-5 | 0.884 | 0.894 |
-| LoRA | 1e-4 | 0.896 | 0.901 |
-| LoRA | 2e-4 (default) | 0.904 | 0.915 |
-| LoRA | 5e-4 | 0.913 | 0.913 |
-| LoRA | **1e-3** (chosen by dev) | 0.913 | 0.913 |
+| Full | 1e-5 | 0.911 | 0.912 |
+| Full | **2e-5** (default, chosen by dev) | 0.919 | 0.923 |
+| Full | 5e-5 | 0.912 | 0.912 |
+| Full | 1e-4 | 0.912 | 0.912 |
+| LoRA | 5e-5 | 0.886 | 0.894 |
+| LoRA | 1e-4 | 0.896 | 0.899 |
+| LoRA | 2e-4 (default) | 0.906 | 0.914 |
+| LoRA | 5e-4 | 0.912 | 0.912 |
+| LoRA | **1e-3** (chosen by dev) | 0.914 | 0.909 |
 
-Full fine-tuning is flat across the grid, and our default was already the best on dev. LoRA improves on dev at higher rates, but the dev-chosen rate gives the same test accuracy as the default (0.913 vs 0.915), and the dev scores at 5e-4 and 1e-3 are nearly equal. The gap between full fine-tuning and LoRA stays at about one point after tuning (+0.9 before, +1.1 after), so our result doesn't depend on the untuned learning rates. Files are in [results/transformer_results_extended2](results/transformer_results_extended2/).
+Full fine-tuning is flat across the grid, and our default was already the best on dev. LoRA improves on dev at higher rates, but the dev-chosen rate does not beat the default on test (0.909 against 0.914, within noise). The gap between full fine-tuning and LoRA stays at about one point after tuning (+0.9 before, +1.4 after), so the comparison doesn't depend on our untuned learning rates. Data: [results/extras_A](results/extras_A/extras_lr_sweep_3seeds.csv).
+
+### LoRA on all linear layers
+
+The default LoRA adapts only the attention query and value matrices. We also tried adapting the key and output matrices and both feed-forward layers (1,255,682 trainable parameters), at learning rates 2e-4, 5e-4 and 1e-3 with 3 seeds, choosing each variant's rate on dev ([results/extras_B](results/extras_B/extras_lora_all_linear.csv)).
+
+| LoRA variant | Dev-chosen learning rate | Test accuracy |
+| --- | ---: | ---: |
+| Query and value only | 1e-3 | 0.909 |
+| All linear layers | 5e-4 | 0.911 (spread about 1 point across seeds) |
+| Full fine-tuning (default) | 2e-5 | 0.923 |
+
+Adapting all layers did not close the gap to full fine-tuning beyond noise, and its seed-to-seed spread was larger.
+
+### Epochs and batch size
+
+One factor at a time from the default (3 epochs, batch 32), 2 seeds, learning rates at their defaults, best epoch within a run chosen on dev ([results/extras_C](results/extras_C/extras_epochs_batch.csv)).
+
+| Epochs, batch | Full: dev F1 | Full: test acc | LoRA: dev F1 | LoRA: test acc |
+| --- | ---: | ---: | ---: | ---: |
+| 3, 32 (default) | **0.922** | **0.924** | 0.904 | 0.915 |
+| 2, 32 | 0.918 | 0.915 | 0.898 | 0.905 |
+| 5, 32 | 0.915 | 0.912 | 0.911 | 0.915 |
+| 3, 16 | 0.918 | 0.912 | **0.911** | **0.912** |
+| 3, 64 | 0.914 | 0.917 | 0.902 | 0.905 |
+
+The default was best on dev for full fine-tuning. For LoRA the dev-chosen setting (3 epochs, batch 16, essentially tied with 5 epochs on dev) scored 0.912 on test against 0.915 at the default. Neither method gains from changing epochs or batch size beyond noise (2 seeds, test-set noise about 1 point).
 
 ### Where it still fails
 
-[`transformer_confident_errors.csv`](results/transformer_results_extended/transformer_confident_errors.csv) lists the 50 test examples where the full model is most confidently wrong, next to the Naive Bayes score. Many of the confident false positives are casual, opinionated or social-media-style texts that annotators labeled non-humorous, and Naive Bayes makes most of the same mistakes. Some of the labels may be noisy. In our five joke/ordinary pairs (written by us as a demo, not an evaluation), the fine-tuned model separated the joke from the ordinary sentence well for two topics. It still scored the ordinary "coffee" and "phone" sentences above 0.9. See [the pair scores](results/transformer_results_extended/transformer_pilot_pairs.csv).
+[`transformer_confident_errors.csv`](results/transformer_results_extended/transformer_confident_errors.csv) lists the 50 test examples where the full model is most confidently wrong, next to the Naive Bayes score. Many of the confident false positives are casual, opinionated or social-media-style texts that annotators labeled non-humorous, and Naive Bayes makes most of the same mistakes. Some of the labels may be noisy.
 
 The notebook is [code/finetune_transformer.ipynb](code/finetune_transformer.ipynb). It is written for Google Colab with a GPU. Upload `train.csv`, `dev.csv` and `test.csv` from `data/raw/` when it asks.
 
-## Five-pair pilot
+## What the models learn (exploratory)
 
-We paired five jokes we had already picked with ordinary sentences about the same topics. The logistic regression model scored the joke higher in all five pairs. At its 0.5 cutoff, it still labeled two of the ordinary sentences as humorous.
+The checks in this section are **exploratory**. They describe what the models do on the HaHackathon test set. We ran them after seeing the main results, did not pre-register them, and give no p-values for them. They are in [results/analysis](results/analysis/) and come from [code/analysis_local.py](code/analysis_local.py).
 
-The [pilot scores](results/paired-pilot.csv) cover five handpicked jokes, so they show how the model handled this batch. We didn't collect independent reader ratings.
+**The bag-of-words models mostly learn topic and source words.** The largest logistic regression weights for "humorous" include *wife*, *my*, *why*, *fat*, *call*, *girlfriend* and *lady*, which are joke-setup and relationship words. The largest weights for "not humorous" include *health*, *matter* and *episode*. The texts appear to come from different sources and styles (many non-humorous items are questions or forum- and headline-style text), so a model can score well by recognizing the source and style of a text as well as its humor. We have not checked the dataset's source labels. See [top_ngrams.csv](results/analysis/top_ngrams.csv).
+
+**Word order and punctuation matter a little.** Corrupting the test text lowers the baselines (baselines only; we have not run this for DistilBERT yet):
+
+| Corruption | Tuned Naive Bayes | Tuned logistic regression |
+| --- | ---: | ---: |
+| Original | 87.8% | 81.7% |
+| Shuffled words | 84.0% | 81.7% |
+| Punctuation removed | 86.4% | 81.5% |
+| First half only | 79.8% | 75.9% |
+| Last half only | 81.4% | 76.4% |
+
+Shuffling words costs the models at most 4 points, so most of what they use is which words appear, not their order. See [corruption_baselines.csv](results/analysis/corruption_baselines.csv).
+
+**Model scores do not follow how funny annotators found a joke.** Among the 615 humorous test items, the rank correlation between a model's humor score and the mean human `humor_rating` is near zero for DistilBERT (−0.02 to 0.02) and small for the bag-of-words models (0.05 to 0.09). The models detect "humor-like" text, not degrees of funniness. The scores of the Naive Bayes, logistic regression and DistilBERT models do correlate with the `offense_rating` across all 1,000 items (0.35 to 0.43; 0.09 for the length-only baseline). This is partly because the labels themselves are related to offensiveness, so we do not read it as the models detecting offense. It does mean offensive content is among what separates the classes, so demos should be built with care (see [Limitations](#limitations)). See [offense_corr.csv](results/analysis/offense_corr.csv) and [error_by_group.csv](results/analysis/error_by_group.csv).
+
+**Ranking nearest-neighbor pairs.** For each humorous test item we found the non-humorous test item with the closest content words (TF-IDF cosine similarity), giving 615 pairs, and counted how often each model scored the humorous item higher. DistilBERT full fine-tuning did so for 96% of pairs, the tuned Naive Bayes for 90%, the tuned logistic regression for 89% and the length-only baseline for 51%. This is **not** a test of whether a model can tell a joke from an ordinary sentence about the same topic. The pairs are only loosely related: the median cosine similarity is 0.14 and 98% of the pairs are below 0.3, so most pairs share a few words and not a topic. Because the pairs come from different sources, the ranking largely measures the same source and style cues as classification accuracy. Restricting to the more similar and length-matched pairs (117 pairs) gives 92% for DistilBERT (seed 0) and 86% for the tuned Naive Bayes. See [topic_pairs.csv](results/analysis/topic_pairs.csv) and [topic_pairs_ranking.csv](results/analysis/topic_pairs_ranking.csv).
+
+**Our earlier five-pair demo is not evidence.** We first paired five jokes with ordinary sentences, written by us and drafted with an assistant, and the untuned logistic regression scored the joke higher in all five pairs ([pilot scores](results/paired-pilot.csv)). The ordinary sentence "The grocery store closes at nine." scored 0.647, above the model's 0.5 cutoff. With five handpicked pairs this shows only how the model handled one batch. The fine-tuned model scored the ordinary "coffee" and "phone" sentences above 0.9 ([pair scores](results/transformer_results_extended/transformer_pilot_pairs.csv)). We did not collect independent reader ratings, and we do not draw a conclusion from these five pairs.
+
+## Limitations
+
+- **One dataset, one test set.** All results are on the 1,000-example HaHackathon test split, three seeds per transformer, with confidence intervals that treat test examples as independent.
+- **Source and style confound.** The texts appear to come from different sources and styles. A high score may reflect recognizing the source as much as the humor. A length-only model already reaches 69.9%.
+- **Offensive content.** Part of the dataset is offensive or controversial humor, and model scores correlate with the annotators' offense ratings. The training data is not filtered. Demo jokes still need to be reviewed so they avoid identity terms and offensive content.
+- **Labels are crowd judgments.** The labels are not necessarily what a given reader finds funny, and some are noisy.
+- **Exploratory analyses.** The corruption, pair-ranking and offense checks are descriptive. The corruption test has not been run on the transformers.
+- **Hyperparameters.** Baseline settings and learning rates were chosen on dev only. We did not search more broadly, so the transformer-versus-baseline gap could change with more tuning of either side.
 
 ## Run the project
 
@@ -113,6 +183,15 @@ python3 -m venv .venv
 ```
 
 The training script writes the benchmark scores and saves the logistic regression model to `results/tfidf_logistic.joblib`.
+
+The tuned baselines (length-only model, dev-tuned Naive Bayes and logistic regression, bootstrap intervals, per-example predictions) and the exploratory analyses need `dev.csv` as well:
+
+```sh
+.venv/bin/python code/baselines_extra.py data/raw/train.csv data/raw/dev.csv data/raw/test.csv
+.venv/bin/python code/analysis_local.py
+```
+
+The first command writes `results/baselines_tuned.csv` and `results/baseline_predictions.csv`. The second reads the baseline predictions and the DistilBERT predictions in `results/transformer_results_extended2/` and writes the files in `results/analysis/`. The DistilBERT notebook (see above) produces the transformer results.
 
 To try the model yourself, open [Humor Model.ipynb](Humor%20Model.ipynb) in Jupyter using the project Python environment. Run the first code cell to load the model. Under “Try a few lines,” paste one joke or sentence per line and run the cell. The notebook prints each line and its score.
 
