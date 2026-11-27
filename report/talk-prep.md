@@ -40,7 +40,7 @@ Committed for visibility. Split the slides between you and Aanya (that part is y
 - **Does the learning curve show it needs less data?** On the default baselines yes, but we did not rerun it with tuned baselines, so we don't claim it against the tuned one (backup slide 9).
 - **Offensive content?** Part of the dataset is offensive; scores correlate with offense ratings (0.35 to 0.43). We reviewed demo lines and avoid showing offensive examples.
 - **Who did what?** [placeholder]
-- **How did you use AI?** Claude Code helped write the notebooks and the deck; we checked the numbers against the saved results files and made the choices ourselves. We used it like a TA who is available at all hours, and to vibe-code and reference code structures more easily.
+- **How did you use AI?** Claude Code helped write the notebooks and the deck; we checked the numbers against the saved results files and made the choices ourselves. We used it like a TA who is available at all hours, and to vibe-code and reference code structures more easily. Claude wrote the notebooks and scripts, and we directed and checked them.
 
 ## Numbers cheat sheet
 
