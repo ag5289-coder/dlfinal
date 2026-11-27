@@ -1,6 +1,6 @@
 # Report draft: fine-tuning a small transformer (DRAFT)
 
-Notes for Michelle: this is a working draft of the part of the 2-page report that covers the transformer work. Numbers come from `results/transformer_results/` and `results/benchmark.csv`. Items in [brackets] still need your input or a check. Rewrite it in your own words before you submit.
+Notes for Michelle: this is a working draft of the part of the 2-page report that covers the transformer work. Numbers come from `results/transformer_results/` and `results/benchmark.csv`. Items in [brackets] still need your input or a check. Committed for visibility.
 
 ## Method
 

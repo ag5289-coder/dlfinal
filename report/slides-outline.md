@@ -1,6 +1,6 @@
 # Slide outline (DRAFT): 10 minutes, 8 slides
 
-Numbers come from the README, `results/baselines_tuned.csv`, `results/transformer_results_extended/`, `extended2/` and `results/extras_A`, `extras_B`. Items in [brackets] still need input. Rewrite the wording in your own words and decide who presents which slide (that part is yours and Aanya's).
+Numbers come from the README, `results/baselines_tuned.csv`, `results/transformer_results_extended/`, `extended2/` and `results/extras_A`, `extras_B`. Items in [brackets] still need input. Committed for visibility. Decide who presents which slide (that part is yours and Aanya's).
 
 ## 1. Question (0:45)
 - Title: "Can a pretrained transformer tell a joke from an ordinary sentence?"

@@ -1,6 +1,6 @@
 # Talk prep (DRAFT): 10 minutes, deck `humor-transformer-deck.pptx`
 
-Rewrite the script in your own words and split the slides between you and Aanya (that part is yours). Speak to the slide, don't read it. Target: about 75 seconds per main slide, 8 main slides, 2 backups held back.
+Committed for visibility. Split the slides between you and Aanya (that part is yours). Speak to the slide, don't read it. Target: about 75 seconds per main slide, 8 main slides, 2 backups held back.
 
 ## Script, slide by slide
 
