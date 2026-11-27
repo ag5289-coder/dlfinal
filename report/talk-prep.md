@@ -39,8 +39,8 @@ Committed for visibility. Split the slides between you and Aanya (that part is y
 - **Why did it call the ordinary sentence humorous?** Some ordinary texts look like the humorous training texts. That's a limit of the labels and the data. Our five hand-written pairs are a demo, not an evaluation.
 - **Does the learning curve show it needs less data?** On the default baselines yes, but we did not rerun it with tuned baselines, so we don't claim it against the tuned one (backup slide 9).
 - **Offensive content?** Part of the dataset is offensive; scores correlate with offense ratings (0.35 to 0.43). We reviewed demo lines and avoid showing offensive examples.
-- **Who did what?** [Your answer, with Aanya.]
-- **How did you use AI?** Claude Code helped write the notebooks and the deck; we checked the numbers against the saved results files and made the choices ourselves. [Say this in your own words.]
+- **Who did what?** [placeholder]
+- **How did you use AI?** Claude Code helped write the notebooks and the deck; we checked the numbers against the saved results files and made the choices ourselves. We used it like a TA who is available at all hours, and to vibe-code and reference code structures more easily.
 
 ## Numbers cheat sheet
 
