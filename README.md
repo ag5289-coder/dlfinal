@@ -163,6 +163,18 @@ Shuffling words costs the models at most 4 points, so most of what they use is w
 
 **Our earlier five-pair demo is not evidence.** We first paired five jokes with ordinary sentences, written by us and drafted with an assistant, and the untuned logistic regression scored the joke higher in all five pairs ([pilot scores](results/paired-pilot.csv)). The ordinary sentence "The grocery store closes at nine." scored 0.647, above the model's 0.5 cutoff. With five handpicked pairs this shows only how the model handled one batch. The fine-tuned model scored the ordinary "coffee" and "phone" sentences above 0.9 ([pair scores](results/transformer_results_extended/transformer_pilot_pairs.csv)). We did not collect independent reader ratings, and we do not draw a conclusion from these five pairs.
 
+## Matched tweet follow-up
+
+We took 21 tweets we found funny and wrote a plain comparison for each. The original logistic model ranked the tweet higher in 16 pairs, and tuned Naive Bayes did so in 18. At the 0.50 cutoff, logistic regression labeled 13 ordinary lines humorous and tuned Naive Bayes labeled 14. The higher rankings don't always translate into a clean separation at a fixed cutoff.
+
+These are handpicked pairs with no independent ratings. Some rewrites may still read as jokes. We ran the two classical models on these pairs. The transformer results elsewhere in this README come from separate tests. See the [summary](results/twitter-matched-summary.csv) and [pair scores](results/twitter-matched-pairs.csv).
+
+To score a private CSV of pairs after running the training script:
+
+```sh
+.venv/bin/python code/score_matched_tweets.py data/raw/twitter-matched-input.csv
+```
+
 ## Limitations
 
 - **One dataset, one test set.** All results are on the 1,000-example HaHackathon test split, three seeds per transformer, with confidence intervals that treat test examples as independent.
