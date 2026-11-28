@@ -1,0 +1,3 @@
+model,pairs,tweet_ranked_higher,ties,tweets_labeled_humorous,ordinary_labeled_humorous
+original_logistic,21,16,0,17,13
+tuned_naive_bayes,21,18,0,19,14
