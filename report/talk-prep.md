@@ -71,3 +71,9 @@ Committed for visibility. Split the slides between you and Aanya (that part is y
 - Decide who covers which slides, and practice the handover.
 - Practice the "we first saw 8 points" line: it shows you checked against a fair baseline.
 - Keep backups (slides 9 and 10) for questions on learning curves and learning rates.
+
+## Optional example for the failure analysis slide
+
+“We collected 21 tweets and wrote a plain version of each one. Logistic regression ranked the original higher 16 times and tuned Naive Bayes did so 18 times. Even so, both models called most of the rewrites humorous at 0.50. That’s why we looked at ranking and yes/no predictions separately.”
+
+Say this was a handpicked pilot without independent ratings. These numbers are from the two classical models.
