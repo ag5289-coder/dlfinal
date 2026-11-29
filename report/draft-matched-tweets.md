@@ -1,0 +1,3 @@
+# Draft paragraph for results and discussion
+
+We scored 21 handpicked humorous tweets and 21 rewrites intended to read as ordinary, one per tweet. The original TF-IDF logistic regression model ranked the original above its rewrite in 16 of 21 pairs. The dev-tuned Naive Bayes model did so in 18 of 21 pairs. At a 0.50 cutoff, the models still labeled 13 and 14 rewrites as humorous, respectively. The ranking and cutoff results describe different aspects of performance. The sample is small, the rewrites vary in how much of the original wording and premise they keep, and we did not collect independent ratings.
