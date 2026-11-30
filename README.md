@@ -1,5 +1,7 @@
 # Can a model tell a joke from an ordinary sentence?
 
+[Open the project website](https://dist-ashy-rho-puysblp9vs.vercel.app)
+
 We trained classical text models and fine-tuned a small transformer to predict whether a short text is humorous. The main question is whether fine-tuning a pretrained transformer beats well-tuned bag-of-words baselines, and how much of that gain is real. We also ran a few exploratory checks on what the models are using (see [What the models learn](#what-the-models-learn-exploratory)). These checks are descriptive and are not confirmatory tests.
 
 ## Data and results
