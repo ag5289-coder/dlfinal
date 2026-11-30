@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A humor classification study by Aanya Gupta and Michelle Li, with DistilBERT results and a 21-pair tweet experiment.">
+<title>What's Funny: Can It Tell?</title>
+<link rel="stylesheet" href="style.css">
+<script src="explore.js" defer></script>
+</head>
+<body>
+<header class="top">
+<a class="wordmark" href="#overview">What's Funny: Can It Tell?</a>
+<nav aria-label="Project tabs" id="tabs">
+<a href="#overview">Overview</a><a href="#results">Results</a><a href="#pilot">Pilot</a><a href="#methods">Behind the work</a><a href="#code">Code &amp; data</a>
+</nav>
+</header>
+<main>
+<section class="hero" id="overview">
+<div><h1>What’s Funny:<br>Can It Tell?</h1>
+<p class="byline">Aanya Gupta &amp; Michelle Li</p>
+<p class="lede">We compared simple text classifiers with DistilBERT, then used 21 tweets and plain rewrites to see where the simpler models still get tripped up.</p>
+<div class="actions"><a class="primary" href="#results">See the results</a><a href="#code">Get the code</a></div></div>
+<aside class="example">
+<p class="eyebrow">One false positive</p>
+<blockquote>“The grocery store closes at nine.”</blockquote>
+<dl><div><dt>Model score</dt><dd>0.647</dd></div><div><dt>Model label at 0.50</dt><dd>Humorous</dd></div></dl>
+<p>The model assigned a humor score above its cutoff to a store-hours announcement.</p>
+</aside>
+</section>
+<section id="results" class="section">
+<p class="eyebrow">Official test split · 1,000 texts</p>
+<h2>Benchmark results</h2>
+<p>Full fine-tuning reached <strong>92.0% accuracy</strong>, about four points above tuned Naive Bayes. LoRA reached <strong>91.4%</strong> while training only <strong>1.1%</strong> as many parameters.</p>
+<figure class="graph">
+<div class="figure-scroll"><img src="figures/benchmark.svg" width="760" height="348" alt="Humor F1 rises from 0.762 for the majority baseline to 0.901 for tuned Naive Bayes and 0.935 for full DistilBERT fine-tuning."></div>
+<figcaption>Humor-class F1 on the official HaHackathon test split. The dashed line marks the paper’s Naive Bayes baseline. DistilBERT results are averages over five runs.</figcaption>
+</figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Approach</th><th scope="col">Accuracy</th><th scope="col">Humor F1</th><th scope="col">Macro F1</th></tr></thead><tbody>
+<tr><th scope="row">Always predicts humorous</th><td>61.5%</td><td>0.762</td><td>0.381</td></tr>
+<tr><th scope="row">Bag-of-words + Naive Bayes</th><td>84.0%</td><td>0.872</td><td>0.829</td></tr>
+<tr><th scope="row">TF-IDF + logistic regression</th><td>83.0%</td><td>0.865</td><td>0.817</td></tr>
+<tr><th scope="row">Text length only</th><td>69.9%</td><td>0.790</td><td>—</td></tr>
+<tr><th scope="row">Tuned TF-IDF + logistic regression</th><td>81.7%</td><td>0.853</td><td>—</td></tr>
+<tr><th scope="row">Tuned Naive Bayes</th><td>87.8%</td><td>0.901</td><td>—</td></tr>
+<tr><th scope="row">DistilBERT with LoRA</th><td>91.4%</td><td>0.930</td><td>0.909</td></tr>
+<tr class="best"><th scope="row">DistilBERT, full fine-tuning</th><td>92.0%</td><td>0.935</td><td>0.915</td></tr>
+</tbody></table></div>
+<p class="muted">Humor F1 combines precision and recall for the humorous class. Macro F1 averages the two classes’ F1 scores. A dash means the published run summary did not include macro F1.</p>
+<h3>How much should we read into the difference?</h3>
+<p>In the paired comparison for one run (seed 0), full fine-tuning beat tuned Naive Bayes by 4.5 accuracy points, with a 95% bootstrap interval of 2.4 to 6.7 points. The average full-vs-LoRA gap across five runs was only 0.6 points. We treat those two methods as close on this test set.</p>
+<p>Text length alone reached 69.9% accuracy. That suggests models can pick up on how texts are written. Among texts already labeled humorous, DistilBERT scores had almost no relationship with how funny annotators rated them.</p>
+</section>
+<section id="pilot" class="section">
+<p class="eyebrow">Matched tweet follow-up</p>
+<h2>How did the models handle 21 pairs?</h2>
+<p>We collected 21 tweets we found funny and wrote an ordinary comparison for each. We scored both versions with the original logistic model and tuned Naive Bayes. The pairs were held out of training.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Model</th><th scope="col">Tweet scored higher</th><th scope="col">Tweets labeled humorous</th><th scope="col">Rewrites labeled humorous</th></tr></thead><tbody>
+<tr><th scope="row">Original logistic regression</th><td>16/21</td><td>17/21</td><td>13/21</td></tr>
+<tr><th scope="row">Tuned Naive Bayes</th><td>18/21</td><td>19/21</td><td>14/21</td></tr>
+</tbody></table></div>
+<p>Both models usually ranked the tweet higher, and both labeled most rewrites humorous at the 0.50 cutoff. We handpicked the tweets, some rewrites kept unusual premises, and we did not collect independent ratings. DistilBERT was evaluated separately on HaHackathon.</p>
+<h3>Earlier five-pair pilot</h3>
+<p>We paired five handpicked jokes with ordinary sentences about the same topics. Logistic regression ranked every joke above its comparison sentence. At the 0.50 cutoff, it also called two ordinary lines humorous.</p>
+<figure class="graph">
+<div class="figure-scroll"><img src="figures/pilot.svg" width="760" height="318" alt="Logistic regression gave the joke a higher score in each of the five matched pairs. Two ordinary sentences were above the 0.50 cutoff."></div>
+<figcaption>Each line connects the scores for one pair. Circles mark jokes and squares mark ordinary sentences.</figcaption>
+</figure>
+<div class="pilot-layout">
+<div class="panel">
+<label for="cutoff">Explore the cutoff <output id="cutoff-value" for="cutoff">0.50</output></label>
+<input id="cutoff" type="range" min="0" max="1" step="0.01" value="0.50">
+<p id="cutoff-summary" aria-live="polite">5 of 5 jokes and 2 of 5 ordinary lines cross the cutoff.</p>
+<button type="button" id="reset">Reset to 0.50</button>
+</div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Topic</th><th scope="col">Joke</th><th scope="col">Ordinary</th></tr></thead><tbody>
+<tr><th scope="row">Child safety lid</th><td data-score="0.859657" data-label="joke">0.860</td><td data-score="0.563125" data-label="ordinary">0.563</td></tr>
+<tr><th scope="row">Checking a pulse</th><td data-score="0.678075" data-label="joke">0.678</td><td data-score="0.582705" data-label="ordinary">0.583</td></tr>
+<tr><th scope="row">God and punishment</th><td data-score="0.870412" data-label="joke">0.870</td><td data-score="0.498822" data-label="ordinary">0.499</td></tr>
+<tr><th scope="row">Being sober</th><td data-score="0.720380" data-label="joke">0.720</td><td data-score="0.466708" data-label="ordinary">0.467</td></tr>
+<tr><th scope="row">Microsoft Authenticator</th><td data-score="0.818219" data-label="joke">0.818</td><td data-score="0.392363" data-label="ordinary">0.392</td></tr>
+</tbody></table></div></div>
+<p class="muted">The slider applies a new cutoff to saved scores. The five jokes were handpicked, and we did not collect independent reader ratings.</p>
+<details><summary>Separate check on 21 tweets</summary><p>The original logistic model labeled 17 of 21 handpicked funny tweets as humorous after one typo was corrected. This batch contained only funny-labeled examples, so the count describes how many it caught. The tweets were held out of training.</p></details>
+</section>
+<section id="methods" class="section">
+<p class="eyebrow">Data and training</p>
+<h2>Behind the work</h2>
+<div class="method-grid">
+<article><h3>Training data</h3><p>HaHackathon Task 1a supplies human humor labels. We trained on 8,000 texts, used 1,000 development texts to select tuned settings, and evaluated on 1,000 official test texts. The paper’s binary label captures whether annotators thought a text was intended as humor.</p></article>
+<article><h3>Naive Bayes</h3><p>We counted individual words and estimated their probabilities in each class. The model combines word evidence with the frequency of each class.</p></article>
+<article><h3>Logistic regression</h3><p>We used TF-IDF for words and two-word phrases. The model learned weights by minimizing binary cross-entropy with L2 regularization.</p></article>
+</div>
+<div class="work">
+<article>
+<h3>How we set up the models</h3>
+<figure><div class="figure-scroll code-figure"><img src="figures/training.svg" width="900" height="320" alt="Excerpt from train.py defining the majority classifier, bag-of-words Naive Bayes, and TF-IDF logistic regression pipelines."></div><figcaption>Actual excerpt from <code>code/train.py</code>. Each pipeline fits its text features on the training split.</figcaption></figure>
+</article>
+<article>
+<h3>What the saved model contains</h3>
+<figure><div class="figure-scroll code-figure"><img src="figures/model.svg" width="900" height="276" alt="Saved model inspection: a TF-IDF vectorizer and logistic regression, with 23,073 fitted features, 23,073 learned coefficients, C equal to 1, and the L-BFGS solver."></div><figcaption>Local inspection of <code>tfidf_logistic.joblib</code>. The classifier learns one coefficient per word or phrase feature and an intercept.</figcaption></figure>
+</article>
+<article>
+<h3>How we scored an example</h3>
+<figure><div class="figure-scroll code-figure"><img src="figures/scoring.svg" width="900" height="232" alt="Model inference: predict_proba produces a humor score of 0.647 for The grocery store closes at nine, which is above 0.50."></div><figcaption>Actual scoring output for the grocery-store sentence. The model’s score crosses the default decision cutoff despite the sentence being ordinary.</figcaption></figure>
+</article>
+</div>
+<h3>How we fine-tuned DistilBERT</h3>
+<p>Full fine-tuning updated all 66,955,010 parameters. LoRA kept the original weights fixed and trained small adapters on the attention query and value layers, plus the classifier head, for 739,586 trainable parameters. The main runs used three epochs and batches of 32. We selected the best checkpoint by development-set humor F1.</p>
+<pre><code>Full fine-tuning   learning rate 2e-5
+LoRA (rank 8)      learning rate 2e-4
+Both               weight decay 0.01 · batch size 32 · 3 epochs</code></pre>
+<p>We also checked learning rate, LoRA rank, training length, batch size, and which layers received adapters. The overall comparison held across these checks.</p>
+<p><a href="https://github.com/ag5289-coder/dlfinal/blob/main/code/finetune_transformer.ipynb">Read the DistilBERT training notebook on GitHub</a></p>
+</section>
+<section id="code" class="section">
+<p class="eyebrow">Reproduce the work</p>
+<h2>Code and data</h2>
+<p>Download the training script or notebook, or get the runnable bundle with their dependencies and instructions. The trained model is recreated from the official dataset.</p>
+<ul class="downloads">
+<li><a href="downloads/project.zip" download>Runnable project bundle (.zip)</a></li>
+<li><a href="downloads/train.py" download>Training code (.py)</a></li>
+<li><a href="downloads/Humor%20Model.ipynb" download>Scoring notebook (.ipynb)</a></li>
+<li><a href="downloads/benchmark.csv" download>Benchmark scores (.csv)</a></li>
+<li><a href="downloads/paired-pilot.csv" download>Five-pair scores (.csv)</a></li>
+<li><a href="downloads/baselines_tuned.csv" download>Tuned baseline scores (.csv)</a></li>
+<li><a href="downloads/extras_main_5seeds.csv" download>DistilBERT runs by seed (.csv)</a></li>
+<li><a href="downloads/twitter-matched-summary.csv" download>21-pair summary (.csv)</a></li>
+<li><a href="downloads/twitter-matched-pairs.csv" download>21-pair scores by ID (.csv)</a></li>
+<li><a href="downloads/score_matched_tweets.py" download>Matched-pair scoring script (.py)</a></li>
+</ul>
+<p>After putting the official training and test files in <code>data/raw</code>, run these commands from the project folder.</p>
+<pre><code>python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python code/train.py data/raw/train.csv data/raw/test.csv</code></pre>
+<div class="sources"><a href="https://github.com/ag5289-coder/dlfinal">GitHub repository</a><a href="https://aclanthology.org/2021.semeval-1.9/">HaHackathon paper (Table 5)</a><a href="https://smash.inf.ed.ac.uk/resources/">Official dataset</a></div>
+</section>
+</main>
+<footer>Aanya Gupta &amp; Michelle Li</footer>
+</body>
+</html>
