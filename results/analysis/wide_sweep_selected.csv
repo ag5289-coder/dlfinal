@@ -1,0 +1,5 @@
+family,dev_selected_params,dev_humor_f1,test_accuracy,test_humor_f1
+nb_word,"{'alpha': 0.1, 'ngram': 3, 'min_df': 2}",0.878,0.84,0.8678
+lr_word,"{'C': 10, 'ngram': 1, 'min_df': 1, 'cw': None}",0.8624,0.811,0.8472
+lr_char,"{'C': 10, 'lo': 2, 'hi': 5}",0.875,0.856,0.8835
+svm_word,"{'C': 0.3, 'ngram': 1}",0.8593,0.821,0.8555

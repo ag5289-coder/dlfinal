@@ -21,6 +21,8 @@ We used HaHackathon Task 1a, which has human humor labels. We trained on 8,000 e
 
 The strongest baseline is the dev-tuned Naive Bayes model. We report DistilBERT against it, not only against the default-settings models, because the default Naive Bayes understates what a bag-of-words model can do. Tuning helped Naive Bayes by about 4 points. Tuning did not help logistic regression on the test set (81.7% against 83.0%, well within the interval width). Confidence intervals are bootstrap intervals over the 1,000 test examples. A model that only looks at text length already reaches 69.9%, so length alone carries some signal.
 
+**How strong is the best baseline?** It depends on the search. We also ran a wider dev-only search over four model families ([results/analysis/wide_sweep_selected.csv](results/analysis/wide_sweep_selected.csv), script [code/baseline_training_extra.py](code/baseline_training_extra.py)). The configuration with the best dev F1 in each family scored on test: word Naive Bayes 84.0%, word logistic regression 81.1%, **character n-gram logistic regression 85.6%**, linear SVM 82.1%. In this wider search the dev-selected Naive Bayes (trigrams) scored 3.8 points lower on test than the smaller-grid Naive Bayes in the table above, so the 87.8% is at the favorable end. Five-fold cross-validation on train+dev, with the hyperparameters fixed from the smaller sweep, gives 86.2% ± 0.5 for Naive Bayes and 84.4% ± 1.1 for logistic regression ([cv_baselines.csv](results/analysis/cv_baselines.csv); slightly optimistic because the settings were chosen on dev). Taken together, a well-tuned bag-of-words baseline lands between about 81% and 88% on this test set, so we read the advantage of full fine-tuning (92.3%, seed 0) as **roughly 4 to 8 points**, not a single number.
+
 Our default Naive Bayes result is close to the 0.884 F1 reported for the linear baseline in [Table 5 of the HaHackathon paper](https://aclanthology.org/2021.semeval-1.9.pdf). The default baseline scores are in [results/benchmark.csv](results/benchmark.csv) and the tuned baselines are in [results/baselines_tuned.csv](results/baselines_tuned.csv) (script: [code/baselines_extra.py](code/baselines_extra.py)). The transformer scores are in [results/transformer_results](results/transformer_results/) and the extra analyses (predictions, confidence intervals, learning curve, rank sweep) are in [results/transformer_results_extended](results/transformer_results_extended/).
 
 ## Fine-tuning a small transformer
@@ -63,7 +65,7 @@ Test accuracy when training on a subset of the 8,000 training examples (2 seeds 
 | 2,000 | 0.895 | 0.884 | 0.809 | 0.807 |
 | 8,000 | 0.923 | 0.914 | 0.840 | 0.830 |
 
-DistilBERT trained on 250 examples scores about the same as or above the default bag-of-words models trained on 2,000. The default bag-of-words models level off, while the transformers keep improving. LoRA is level with or slightly ahead of full fine-tuning at small sizes. The differences of about one point are within test-set noise, so we don't claim more than that. See [the plot](results/transformer_results_extended/transformer_learning_curve.png).
+With dev-tuned baselines trained on random subsets (mean of 5 subsets, [learning_curve_baselines.csv](results/analysis/learning_curve_baselines.csv)), the lead over Naive Bayes is about 8 points at 500 to 2,000 examples (DistilBERT 84.7 to 89.5% against 76.6 to 81.6%) and 4.5 points at 8,000. The subsets are not the same ones the transformers used, so read this as a trend. DistilBERT trained on 250 examples scores about the same as or above the default bag-of-words models trained on 2,000. The default bag-of-words models level off, while the transformers keep improving. LoRA is level with or slightly ahead of full fine-tuning at small sizes. The differences of about one point are within test-set noise, so we don't claim more than that. See [the plot](results/transformer_results_extended/transformer_learning_curve.png).
 
 ### More seeds
 
@@ -147,17 +149,19 @@ The checks in this section are **exploratory**. They describe what the models do
 
 **The bag-of-words models mostly learn topic and source words.** The largest logistic regression weights for "humorous" include *wife*, *my*, *why*, *fat*, *call*, *girlfriend* and *lady*, which are joke-setup and relationship words. The largest weights for "not humorous" include *health*, *matter* and *episode*. The texts appear to come from different sources and styles (many non-humorous items are questions or forum- and headline-style text), so a model can score well by recognizing the source and style of a text as well as its humor. We have not checked the dataset's source labels. See [top_ngrams.csv](results/analysis/top_ngrams.csv).
 
-**Word order and punctuation matter a little.** Corrupting the test text lowers the baselines (baselines only; we have not run this for DistilBERT yet):
+**Word order and punctuation matter a little.** We re-scored the test set after corrupting the text (shuffled words, mean of 5 shuffles; first or last half of the words only; punctuation removed). DistilBERT numbers are seed 0, from [code/finetune_transformer_corruption_calibration.ipynb](code/finetune_transformer_corruption_calibration.ipynb):
 
-| Corruption | Tuned Naive Bayes | Tuned logistic regression |
-| --- | ---: | ---: |
-| Original | 87.8% | 81.7% |
-| Shuffled words | 84.0% | 81.7% |
-| Punctuation removed | 86.4% | 81.5% |
-| First half only | 79.8% | 75.9% |
-| Last half only | 81.4% | 76.4% |
+| Corruption | DistilBERT full | DistilBERT LoRA | Tuned Naive Bayes | Tuned logistic regression |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 92.3% | 91.4% | 87.8% | 81.7% |
+| Shuffled words | 88.2% | 85.6% | 84.0% | 81.7% |
+| Punctuation removed | 89.2% | 86.9% | 86.4% | 81.5% |
+| First half only | 80.1% | 79.6% | 79.8% | 75.9% |
+| Last half only | 82.6% | 81.3% | 81.4% | 76.4% |
 
-Shuffling words costs the models at most 4 points, so most of what they use is which words appear, not their order. See [corruption_baselines.csv](results/analysis/corruption_baselines.csv).
+Shuffling the words costs full fine-tuning 4.1 points and LoRA 5.8, against 3.8 for Naive Bayes and nothing for the unigram logistic regression, which cannot use word order. So DistilBERT does use order and punctuation somewhat, but most of the signal is which words appear: DistilBERT on scrambled text (88.2%) is about as accurate as the tuned Naive Bayes on intact text (87.8%). A drop under corruption can also be distribution shift, since the models never saw scrambled text, so this does not show that they model joke structure on intact text. One seed per transformer; differences under about 2 points are within noise. See [transformer_corruption.csv](results/transformer_results_extended_3/transformer_corruption.csv) and [corruption_baselines.csv](results/analysis/corruption_baselines.csv).
+
+**DistilBERT's scores are reasonably calibrated.** Expected calibration error on the test set is 0.035 for full fine-tuning and 0.031 for LoRA (seed 0), so the scores are slightly overconfident. A single temperature fit on dev only (T = 1.55 and 1.40) lowers it to 0.025 and 0.030 and lowers log loss from 0.235 to 0.224 (full) and 0.249 to 0.245 (LoRA), with accuracy unchanged. With 1,000 test examples an ECE difference of about 0.01 is within noise, so the 0.5 cutoff is a sensible threshold for the DistilBERT scores. We did not check calibration of the baselines. See [transformer_calibration.csv](results/transformer_results_extended_3/transformer_calibration.csv).
 
 **Model scores do not follow how funny annotators found a joke.** Among the 615 humorous test items, the rank correlation between a model's humor score and the mean human `humor_rating` is near zero for DistilBERT (−0.02 to 0.02) and small for the bag-of-words models (0.05 to 0.09). The models detect "humor-like" text, not degrees of funniness. The scores of the Naive Bayes, logistic regression and DistilBERT models do correlate with the `offense_rating` across all 1,000 items (0.35 to 0.43; 0.09 for the length-only baseline). This is partly because the labels themselves are related to offensiveness, so we do not read it as the models detecting offense. It does mean offensive content is among what separates the classes, so demos should be built with care (see [Limitations](#limitations)). See [offense_corr.csv](results/analysis/offense_corr.csv) and [error_by_group.csv](results/analysis/error_by_group.csv).
 
@@ -183,8 +187,8 @@ To score a private CSV of pairs after running the training script:
 - **Source and style confound.** The texts appear to come from different sources and styles. A high score may reflect recognizing the source as much as the humor. A length-only model already reaches 69.9%.
 - **Offensive content.** Part of the dataset is offensive or controversial humor, and model scores correlate with the annotators' offense ratings. The training data is not filtered. Demo jokes still need to be reviewed so they avoid identity terms and offensive content.
 - **Labels are crowd judgments.** The labels are not necessarily what a given reader finds funny, and some are noisy.
-- **Exploratory analyses.** The corruption, pair-ranking and offense checks are descriptive. The corruption test has not been run on the transformers.
-- **Hyperparameters.** Baseline settings and learning rates were chosen on dev only. We did not search more broadly, so the transformer-versus-baseline gap could change with more tuning of either side.
+- **Exploratory analyses.** The corruption, pair-ranking and offense checks are descriptive. The corruption and calibration checks on DistilBERT use a single seed per method.
+- **Hyperparameters.** Baseline settings and learning rates were chosen on dev only. A wider dev-only search over four baseline families (see above) moved the best baseline's test accuracy by several points depending on the grid, which is why we report a 4 to 8 point range for the transformer advantage. We did not tune the transformers beyond learning rate, epochs and batch size.
 
 ## Run the project
 
@@ -203,7 +207,10 @@ The tuned baselines (length-only model, dev-tuned Naive Bayes and logistic regre
 ```sh
 .venv/bin/python code/baselines_extra.py data/raw/train.csv data/raw/dev.csv data/raw/test.csv
 .venv/bin/python code/analysis_local.py
+.venv/bin/python code/baseline_training_extra.py
 ```
+
+The last command (about 2 minutes on a laptop CPU) writes the baseline learning curve, the 5-fold cross-validation and the wider dev-only search to `results/analysis/`.
 
 The first command writes `results/baselines_tuned.csv` and `results/baseline_predictions.csv`. The second reads the baseline predictions and the DistilBERT predictions in `results/transformer_results_extended2/` and writes the files in `results/analysis/`. The DistilBERT notebook (see above) produces the transformer results.
 

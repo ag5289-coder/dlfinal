@@ -1,0 +1,77 @@
+family,params,dev_accuracy,dev_humor_f1
+nb_word,"{'alpha': 0.1, 'ngram': 1, 'min_df': 1}",0.825,0.8661
+nb_word,"{'alpha': 0.1, 'ngram': 1, 'min_df': 2}",0.826,0.867
+nb_word,"{'alpha': 0.1, 'ngram': 2, 'min_df': 1}",0.829,0.8704
+nb_word,"{'alpha': 0.1, 'ngram': 2, 'min_df': 2}",0.831,0.8715
+nb_word,"{'alpha': 0.1, 'ngram': 3, 'min_df': 1}",0.828,0.8691
+nb_word,"{'alpha': 0.1, 'ngram': 3, 'min_df': 2}",0.84,0.878
+nb_word,"{'alpha': 0.3, 'ngram': 1, 'min_df': 1}",0.828,0.8691
+nb_word,"{'alpha': 0.3, 'ngram': 1, 'min_df': 2}",0.827,0.8674
+nb_word,"{'alpha': 0.3, 'ngram': 2, 'min_df': 1}",0.834,0.8748
+nb_word,"{'alpha': 0.3, 'ngram': 2, 'min_df': 2}",0.838,0.8763
+nb_word,"{'alpha': 0.3, 'ngram': 3, 'min_df': 1}",0.83,0.8718
+nb_word,"{'alpha': 0.3, 'ngram': 3, 'min_df': 2}",0.841,0.878
+nb_word,"{'alpha': 0.5, 'ngram': 1, 'min_df': 1}",0.826,0.868
+nb_word,"{'alpha': 0.5, 'ngram': 1, 'min_df': 2}",0.822,0.8637
+nb_word,"{'alpha': 0.5, 'ngram': 2, 'min_df': 1}",0.83,0.8733
+nb_word,"{'alpha': 0.5, 'ngram': 2, 'min_df': 2}",0.835,0.8745
+nb_word,"{'alpha': 0.5, 'ngram': 3, 'min_df': 1}",0.824,0.8694
+nb_word,"{'alpha': 0.5, 'ngram': 3, 'min_df': 2}",0.835,0.8739
+nb_word,"{'alpha': 1.0, 'ngram': 1, 'min_df': 1}",0.815,0.8622
+nb_word,"{'alpha': 1.0, 'ngram': 1, 'min_df': 2}",0.82,0.863
+nb_word,"{'alpha': 1.0, 'ngram': 2, 'min_df': 1}",0.821,0.8692
+nb_word,"{'alpha': 1.0, 'ngram': 2, 'min_df': 2}",0.831,0.8719
+nb_word,"{'alpha': 1.0, 'ngram': 3, 'min_df': 1}",0.806,0.86
+nb_word,"{'alpha': 1.0, 'ngram': 3, 'min_df': 2}",0.829,0.8707
+lr_word,"{'C': 1, 'ngram': 1, 'min_df': 1, 'cw': None}",0.801,0.85
+lr_word,"{'C': 1, 'ngram': 1, 'min_df': 1, 'cw': 'balanced'}",0.816,0.8511
+lr_word,"{'C': 1, 'ngram': 1, 'min_df': 2, 'cw': None}",0.804,0.8522
+lr_word,"{'C': 1, 'ngram': 1, 'min_df': 2, 'cw': 'balanced'}",0.817,0.8521
+lr_word,"{'C': 1, 'ngram': 2, 'min_df': 1, 'cw': None}",0.796,0.8482
+lr_word,"{'C': 1, 'ngram': 2, 'min_df': 1, 'cw': 'balanced'}",0.802,0.8382
+lr_word,"{'C': 1, 'ngram': 2, 'min_df': 2, 'cw': None}",0.796,0.8487
+lr_word,"{'C': 1, 'ngram': 2, 'min_df': 2, 'cw': 'balanced'}",0.807,0.8435
+lr_word,"{'C': 3, 'ngram': 1, 'min_df': 1, 'cw': None}",0.812,0.8569
+lr_word,"{'C': 3, 'ngram': 1, 'min_df': 1, 'cw': 'balanced'}",0.823,0.8585
+lr_word,"{'C': 3, 'ngram': 1, 'min_df': 2, 'cw': None}",0.819,0.8619
+lr_word,"{'C': 3, 'ngram': 1, 'min_df': 2, 'cw': 'balanced'}",0.823,0.8583
+lr_word,"{'C': 3, 'ngram': 2, 'min_df': 1, 'cw': None}",0.802,0.8516
+lr_word,"{'C': 3, 'ngram': 2, 'min_df': 1, 'cw': 'balanced'}",0.807,0.846
+lr_word,"{'C': 3, 'ngram': 2, 'min_df': 2, 'cw': None}",0.806,0.8541
+lr_word,"{'C': 3, 'ngram': 2, 'min_df': 2, 'cw': 'balanced'}",0.811,0.8494
+lr_word,"{'C': 10, 'ngram': 1, 'min_df': 1, 'cw': None}",0.82,0.8624
+lr_word,"{'C': 10, 'ngram': 1, 'min_df': 1, 'cw': 'balanced'}",0.824,0.8619
+lr_word,"{'C': 10, 'ngram': 1, 'min_df': 2, 'cw': None}",0.816,0.8593
+lr_word,"{'C': 10, 'ngram': 1, 'min_df': 2, 'cw': 'balanced'}",0.82,0.8578
+lr_word,"{'C': 10, 'ngram': 2, 'min_df': 1, 'cw': None}",0.81,0.8563
+lr_word,"{'C': 10, 'ngram': 2, 'min_df': 1, 'cw': 'balanced'}",0.813,0.8536
+lr_word,"{'C': 10, 'ngram': 2, 'min_df': 2, 'cw': None}",0.804,0.8517
+lr_word,"{'C': 10, 'ngram': 2, 'min_df': 2, 'cw': 'balanced'}",0.81,0.8525
+lr_word,"{'C': 30, 'ngram': 1, 'min_df': 1, 'cw': None}",0.82,0.8624
+lr_word,"{'C': 30, 'ngram': 1, 'min_df': 1, 'cw': 'balanced'}",0.819,0.8589
+lr_word,"{'C': 30, 'ngram': 1, 'min_df': 2, 'cw': None}",0.808,0.8525
+lr_word,"{'C': 30, 'ngram': 1, 'min_df': 2, 'cw': 'balanced'}",0.806,0.8487
+lr_word,"{'C': 30, 'ngram': 2, 'min_df': 1, 'cw': None}",0.811,0.8571
+lr_word,"{'C': 30, 'ngram': 2, 'min_df': 1, 'cw': 'balanced'}",0.808,0.8509
+lr_word,"{'C': 30, 'ngram': 2, 'min_df': 2, 'cw': None}",0.805,0.8526
+lr_word,"{'C': 30, 'ngram': 2, 'min_df': 2, 'cw': 'balanced'}",0.807,0.8519
+lr_char,"{'C': 1, 'lo': 2, 'hi': 4}",0.804,0.8535
+lr_char,"{'C': 1, 'lo': 2, 'hi': 5}",0.816,0.8625
+lr_char,"{'C': 1, 'lo': 3, 'hi': 4}",0.813,0.8603
+lr_char,"{'C': 1, 'lo': 3, 'hi': 5}",0.819,0.8658
+lr_char,"{'C': 3, 'lo': 2, 'hi': 4}",0.828,0.8699
+lr_char,"{'C': 3, 'lo': 2, 'hi': 5}",0.827,0.8694
+lr_char,"{'C': 3, 'lo': 3, 'hi': 4}",0.825,0.8687
+lr_char,"{'C': 3, 'lo': 3, 'hi': 5}",0.83,0.8718
+lr_char,"{'C': 10, 'lo': 2, 'hi': 4}",0.824,0.8656
+lr_char,"{'C': 10, 'lo': 2, 'hi': 5}",0.836,0.875
+lr_char,"{'C': 10, 'lo': 3, 'hi': 4}",0.826,0.8678
+lr_char,"{'C': 10, 'lo': 3, 'hi': 5}",0.831,0.8707
+svm_word,"{'C': 0.1, 'ngram': 1}",0.804,0.8522
+svm_word,"{'C': 0.1, 'ngram': 2}",0.797,0.8493
+svm_word,"{'C': 0.3, 'ngram': 1}",0.816,0.8593
+svm_word,"{'C': 0.3, 'ngram': 2}",0.806,0.8541
+svm_word,"{'C': 1, 'ngram': 1}",0.815,0.8587
+svm_word,"{'C': 1, 'ngram': 2}",0.807,0.8535
+svm_word,"{'C': 3, 'ngram': 1}",0.805,0.8499
+svm_word,"{'C': 3, 'ngram': 2}",0.804,0.8513

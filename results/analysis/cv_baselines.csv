@@ -1,0 +1,3 @@
+model,acc_mean,acc_std,acc_min,acc_max,f1_mean,note
+naive_bayes_tuned,0.862,0.0049,0.8539,0.8667,0.8905,"hyperparameters fixed from the dev sweep, so slightly optimistic"
+tfidf_logistic_tuned,0.844,0.0108,0.8283,0.8556,0.8763,"hyperparameters fixed from the dev sweep, so slightly optimistic"
