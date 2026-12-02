@@ -1,0 +1,8 @@
+check,count
+empty or missing texts,0
+duplicate texts within train,0
+duplicate texts within test,0
+test texts that also appear in train,0
+dev texts that also appear in train,1
+test texts that also appear in dev,0
+duplicate ids across splits,0

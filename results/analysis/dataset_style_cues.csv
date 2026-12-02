@@ -1,0 +1,13 @@
+cue,humorous,not humorous,all
+contains ?,0.376,0.114,0.276
+contains !,0.079,0.114,0.092
+contains hashtag (#word),0.0,0.0,0.0
+contains @mention,0.001,0.002,0.001
+contains URL (http/www),0.0,0.001,0.001
+contains emoji,0.002,0.01,0.005
+contains a digit,0.129,0.196,0.154
+contains ...,0.104,0.051,0.084
+contains a double quote,0.123,0.219,0.16
+starts with RT,0.0,0.0,0.0
+mean share of ALL-CAPS words,0.011,0.013,0.012
+mean sentences per text,1.721,1.663,1.699

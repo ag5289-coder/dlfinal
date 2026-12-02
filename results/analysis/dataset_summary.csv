@@ -1,0 +1,5 @@
+split,texts,humorous,not_humorous,humorous_share
+train,8000,4932,3068,0.616
+dev,1000,632,368,0.632
+test,1000,615,385,0.615
+all,10000,6179,3821,0.618

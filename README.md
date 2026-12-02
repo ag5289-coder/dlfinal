@@ -4,6 +4,54 @@
 
 We trained classical text models and fine-tuned a small transformer to predict whether a short text is humorous. The main question is whether fine-tuning a pretrained transformer beats well-tuned bag-of-words baselines, and how much of that gain is real. We also ran a few exploratory checks on what the models are using (see [What the models learn](#what-the-models-learn-exploratory)). These checks are descriptive and are not confirmatory tests.
 
+## About the data
+
+We use the HaHackathon data ([Meaney et al., SemEval-2021 Task 7](https://aclanthology.org/2021.semeval-1.9.pdf)), subtask 1a: given a short English text, predict whether it is humorous. Counts and lengths below are computed from the three CSV files by [code/dataset_stats.py](code/dataset_stats.py) (tables in [results/analysis](results/analysis/), prefixed `dataset_`). Facts about how the data was collected and labeled are from Section 3 of the task paper.
+
+**Size and balance.** 10,000 texts split 80/10/10 (the paper's split):
+
+| Split | Texts | Humorous | Not humorous | Humorous share |
+| --- | ---: | ---: | ---: | ---: |
+| Train | 8,000 | 4,932 | 3,068 | 61.6% |
+| Dev | 1,000 | 632 | 368 | 63.2% |
+| Test | 1,000 | 615 | 385 | 61.5% |
+| All | 10,000 | 6,179 | 3,821 | 61.8% |
+
+Always guessing "humorous" therefore scores 61.5% on the test set. There are no empty or duplicate texts, and no test text appears in the training set.
+
+**Length.** The texts are short, about 20 words:
+
+| | Humorous | Not humorous |
+| --- | ---: | ---: |
+| Words per text, mean (SD) | 20.2 (8.6) | 22.3 (11.4) |
+| Words, median | 19 | 20 |
+| Words, shortest to longest | 2 to 58 | 1 to 63 |
+| Words, 90th percentile | 31 | 41 |
+| Characters, median | 100 | 115 |
+
+The longest text has 63 words, so our 64-token limit cuts almost nothing. Non-humorous texts have a second group of longer texts at about 40 to 55 words ([histogram](results/analysis/dataset_length_hist.png)), which is why a length-only model beats the majority baseline.
+
+**Where the texts come from (not all are tweets).** According to the task paper, about 80% of the data is tweets and about 20% comes from the Kaggle Short Jokes collection (jokes from the /r/jokes and /r/cleanjokes subreddits). The tweets were collected from chosen accounts: accounts that post almost only jokes (for example `@humurous1liners`, `@conanobrien`) for the humorous side, and celebrity, organization (for example `@BlkMentalHealth`), trivia (`@UberFacts`) and movie-quote accounts for the non-humorous side. The authors avoided news accounts, removed retweets and texts with links, dropped tweets about US politics, the pandemic and TV characters, and removed or split hashtags such as #joke. Our counts agree: no text has a hashtag, retweet marker or link. The files have no column saying which source a text came from. The paper does not give the share of Kaggle jokes among the humorous texts, and it reports that the Kaggle texts are nearly always judged humorous, so we estimate (not from the paper) that the non-humorous texts are almost all tweets and the humorous texts are a mix of joke-account tweets and Kaggle jokes.
+
+**How the labels were made.** Each text was rated by 20 annotators (five from each of four age groups; US-based native English speakers recruited on Prolific). A text is labeled humorous if the majority of the 20 said it was **intended to be humorous**, which asks about the genre of the text, not how funny it is; ties went to humorous. Annotators who were not following the instructions were replaced. Agreement among annotators (Krippendorff's alpha) was 0.74 for this label, 0.52 for offense ratings and only 0.12 for humor ratings, so the funniness ratings are very noisy.
+
+**Ratings and style differences between the classes.**
+
+| | Humorous | Not humorous |
+| --- | ---: | ---: |
+| Has a humor rating (mean 2.25 on a 0.1 to 4.0 scale) | all | none |
+| Marked controversial (humor ratings vary more than the median) | 49% | not defined |
+| Mean offense rating (0 to 5) | 0.90 | 0.08 |
+| Offense rating at least 1.5 | 24% | 0.3% |
+| Contains `?` | 37.6% | 11.4% |
+| Contains `...` | 10.4% | 5.1% |
+| Contains a digit | 12.9% | 19.6% |
+| Contains a double quote | 12.3% | 21.9% |
+
+Offense is closely tied to the class by design: the authors selected some jokes because they target groups that hate speech often targets. The data contains offensive text, which matters for demos (see [Limitations](#limitations)).
+
+**What this means for our results.** The source and the style of a text are partly built into the data (non-humorous texts come from specific accounts, humorous ones from joke accounts plus Kaggle), so a model can score well by recognizing the kind of text as well as its humor. For context, the task paper's baselines on this test set are 85.7% accuracy (F1 0.884) for a Naive Bayes bag-of-words model and 91.1% (F1 0.928) for BERT-base trained for one epoch, and the best of 58 competing systems reached 98.2% (F1 0.985). Our tuned Naive Bayes (87.8%) and DistilBERT (92.0%) are above the paper's two baselines and well below the best systems.
+
 ## Data and results
 
 We used HaHackathon Task 1a, which has human humor labels. We trained on 8,000 examples and evaluated on the official 1,000-example test split. We used only the text as input. Hyperparameters of the tuned baselines and the best epoch of every transformer were chosen on the official `dev.csv` (1,000 examples), never on the test set.
@@ -147,7 +195,7 @@ The notebook is [code/finetune_transformer.ipynb](code/finetune_transformer.ipyn
 
 The checks in this section are **exploratory**. They describe what the models do on the HaHackathon test set. We ran them after seeing the main results, did not pre-register them, and give no p-values for them. They are in [results/analysis](results/analysis/) and come from [code/analysis_local.py](code/analysis_local.py).
 
-**The bag-of-words models mostly learn topic and source words.** The largest logistic regression weights for "humorous" include *wife*, *my*, *why*, *fat*, *call*, *girlfriend* and *lady*, which are joke-setup and relationship words. The largest weights for "not humorous" include *health*, *matter* and *episode*. The texts appear to come from different sources and styles (many non-humorous items are questions or forum- and headline-style text), so a model can score well by recognizing the source and style of a text as well as its humor. We have not checked the dataset's source labels. See [top_ngrams.csv](results/analysis/top_ngrams.csv).
+**The bag-of-words models mostly learn topic and source words.** The largest logistic regression weights for "humorous" include *wife*, *my*, *why*, *fat*, *call*, *girlfriend* and *lady*, which are joke-setup and relationship words. The largest weights for "not humorous" include *health*, *matter* and *episode*. The data was built from different sources (see [About the data](#about-the-data)): non-humorous texts are tweets from chosen accounts such as celebrity, trivia, movie-quote and mental-health accounts, and humorous texts are tweets from joke accounts plus Kaggle jokes. So a model can score well by recognizing the kind of text as well as its humor. The files have no source column, so we could not measure this directly. See [top_ngrams.csv](results/analysis/top_ngrams.csv).
 
 **Word order and punctuation matter a little.** We re-scored the test set after corrupting the text (shuffled words, mean of 5 shuffles; first or last half of the words only; punctuation removed). DistilBERT numbers are seed 0, from [code/finetune_transformer_corruption_calibration.ipynb](code/finetune_transformer_corruption_calibration.ipynb):
 
@@ -184,7 +232,7 @@ To score a private CSV of pairs after running the training script:
 ## Limitations
 
 - **One dataset, one test set.** All results are on the 1,000-example HaHackathon test split, three seeds per transformer, with confidence intervals that treat test examples as independent.
-- **Source and style confound.** The texts appear to come from different sources and styles. A high score may reflect recognizing the source as much as the humor. A length-only model already reaches 69.9%.
+- **Source and style confound.** By the dataset's design, humorous and non-humorous texts come from different sources and styles (see [About the data](#about-the-data)). A high score may reflect recognizing the source as much as the humor. A length-only model already reaches 69.9%.
 - **Offensive content.** Part of the dataset is offensive or controversial humor, and model scores correlate with the annotators' offense ratings. The training data is not filtered. Demo jokes still need to be reviewed so they avoid identity terms and offensive content.
 - **Labels are crowd judgments.** The labels are not necessarily what a given reader finds funny, and some are noisy.
 - **Exploratory analyses.** The corruption, pair-ranking and offense checks are descriptive. The corruption and calibration checks on DistilBERT use a single seed per method.
