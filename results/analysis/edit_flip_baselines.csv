@@ -1,0 +1,7 @@
+edit,model,n_nonhumorous_texts,mean_score_before,mean_score_after,called_humorous_before,called_humorous_after
+prepend 'My wife said: ',naive_bayes_tuned,385,0.189,0.682,0.166,0.686
+prepend 'My wife said: ',logreg_tuned,385,0.319,0.764,0.252,0.834
+append ' lol',naive_bayes_tuned,385,0.189,0.236,0.166,0.216
+append ' lol',logreg_tuned,385,0.319,0.357,0.252,0.294
+final '.' becomes '?',naive_bayes_tuned,385,0.189,0.189,0.166,0.166
+final '.' becomes '?',logreg_tuned,385,0.319,0.319,0.252,0.252

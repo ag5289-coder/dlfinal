@@ -1,0 +1,15 @@
+words,class,n,share containing a funny-flag word
+1-10,humorous,32,0.344
+1-10,not humorous,34,0.118
+11-15,humorous,121,0.397
+11-15,not humorous,65,0.154
+16-20,humorous,139,0.432
+16-20,not humorous,65,0.169
+21-25,humorous,148,0.507
+21-25,not humorous,67,0.119
+26-30,humorous,89,0.562
+26-30,not humorous,37,0.297
+31-40,humorous,58,0.655
+31-40,not humorous,52,0.25
+41+,humorous,28,0.607
+41+,not humorous,65,0.323
