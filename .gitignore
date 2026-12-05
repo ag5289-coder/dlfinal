@@ -5,3 +5,10 @@ results/*.joblib
 results/**/pilot-key.csv
 .ipynb_checkpoints/
 /site/
+
+# trained model weights (268 MB, too big for GitHub; share via Drive)
+results/humor_distilbert/
+humor_distilbert/
+humor_distilbert.zip
+humor_web_model.zip
+*.safetensors

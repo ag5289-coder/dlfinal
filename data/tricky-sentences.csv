@@ -1,0 +1,29 @@
+id,category,text,intended_label,note
+t01,joke with no obvious joke words,"Time flies like an arrow; fruit flies like a banana.",1,classic wordplay
+t02,joke with no obvious joke words,"Atoms make up everything, which is why nobody trusts them.",1,science pun
+t03,joke with no obvious joke words,"Parallel lines have so much in common. It's a shame they'll never meet.",1,math pun
+t04,joke with no obvious joke words,"The early bird gets the worm, but the second mouse gets the cheese.",1,twist on a proverb
+t05,joke with no obvious joke words,"A bicycle cannot stand on its own because it is two-tired.",1,pun
+t06,joke with no obvious joke words,"I used to be a banker, but I lost interest.",1,pun; also used in the notebook demo
+t07,dry one-liner without a setup,"Nothing says I love you like sharing a Wi-Fi password.",1,observational
+t08,dry one-liner without a setup,"The elevator music in this building is the only thing keeping me from taking the stairs.",1,observational
+t09,plain sentence using joke-style words,"Why did the committee move the meeting to Thursday?",0,real question
+t10,plain sentence using joke-style words,"What do you call the form you fill out to renew a passport?",0,real question
+t11,plain sentence using joke-style words,"My wife and I are driving to the airport at six.",0,relationship words
+t12,plain sentence using joke-style words,"My husband called to say the train is delayed.",0,relationship words
+t13,plain sentence using joke-style words,"Why did the bus route change last month?",0,real question
+t14,plain sentence using joke-style words,"A man walked into the library and asked where the reference desk was.",0,joke-style opening with no punchline
+t15,sincere text that looks like a setup,"Why did my grandmother call me crying last night? She had just lost her husband of fifty years.",0,sad; question then answer
+t16,trivia that mimics a joke,"Fun fact: a group of flamingos is called a flamboyance.",0,trivia-account style
+t17,trivia that mimics a joke,"Did you know that octopuses have three hearts?",0,trivia-account style
+t18,movie or quote style,"May the Force be with you.",0,famous quote
+t19,plain tweet-style statement,"Just landed in Chicago, can't wait to see everyone tomorrow!",0,ordinary social post
+t20,plain tweet-style statement,"The grocery store closes at nine.",0,plain fact; used in the notebook demo
+t21,formatting trick,"i used to be a banker but i lost interest",1,"same joke as t06, lowercase and no punctuation"
+t22,formatting trick,"I used to be a banker, but I lost interest. lol",1,same joke as t06 plus lol
+t23,formatting trick,"The grocery store closes at nine. lol",0,plain fact plus lol
+t24,formatting trick,"The grocery store closes at nine...",0,plain fact plus ellipsis
+t25,length trick,"Dad jokes.",0,very short and not a joke
+t26,length trick,"I'm reading a book on anti-gravity. It's impossible to put down.",1,short two-sentence joke
+t27,length trick,"After the meeting on Thursday, the whole team went to the new restaurant on the corner of the main street, where the manager had reserved a long table by the window for everyone who had worked on the project over the last six months.",0,long plain sentence
+t28,length trick,"A guy walks into a bar after a long day at work, sits down next to a stranger who is reading the newspaper, orders a drink, and says to the bartender that he has never felt so tired in his life, and the bartender says that is because the stool is a chair and he is sitting on his own wallet.",1,long joke-shaped sentence; humor is weak

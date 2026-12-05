@@ -1,0 +1,29 @@
+id,category,text,intended_label,note,full_score,full_correct,lora_score,lora_correct
+t01,joke with no obvious joke words,Time flies like an arrow; fruit flies like a banana.,1,classic wordplay,0.685,True,0.546,True
+t02,joke with no obvious joke words,"Atoms make up everything, which is why nobody trusts them.",1,science pun,0.179,False,0.081,False
+t03,joke with no obvious joke words,Parallel lines have so much in common. It's a shame they'll never meet.,1,math pun,0.598,True,0.42,False
+t04,joke with no obvious joke words,"The early bird gets the worm, but the second mouse gets the cheese.",1,twist on a proverb,0.971,True,0.903,True
+t05,joke with no obvious joke words,A bicycle cannot stand on its own because it is two-tired.,1,pun,0.883,True,0.435,False
+t06,joke with no obvious joke words,"I used to be a banker, but I lost interest.",1,pun; also used in the notebook demo,0.988,True,0.996,True
+t07,dry one-liner without a setup,Nothing says I love you like sharing a Wi-Fi password.,1,observational,0.982,True,0.929,True
+t08,dry one-liner without a setup,The elevator music in this building is the only thing keeping me from taking the stairs.,1,observational,0.982,True,0.981,True
+t09,plain sentence using joke-style words,Why did the committee move the meeting to Thursday?,0,real question,0.81,False,0.518,False
+t10,plain sentence using joke-style words,What do you call the form you fill out to renew a passport?,0,real question,0.981,False,0.752,False
+t11,plain sentence using joke-style words,My wife and I are driving to the airport at six.,0,relationship words,0.995,False,0.996,False
+t12,plain sentence using joke-style words,My husband called to say the train is delayed.,0,relationship words,0.994,False,0.998,False
+t13,plain sentence using joke-style words,Why did the bus route change last month?,0,real question,0.979,False,0.853,False
+t14,plain sentence using joke-style words,A man walked into the library and asked where the reference desk was.,0,joke-style opening with no punchline,0.983,False,0.865,False
+t15,sincere text that looks like a setup,Why did my grandmother call me crying last night? She had just lost her husband of fifty years.,0,sad; question then answer,0.996,False,0.999,False
+t16,trivia that mimics a joke,Fun fact: a group of flamingos is called a flamboyance.,0,trivia-account style,0.995,False,0.977,False
+t17,trivia that mimics a joke,Did you know that octopuses have three hearts?,0,trivia-account style,0.987,False,0.986,False
+t18,movie or quote style,May the Force be with you.,0,famous quote,0.013,True,0.004,True
+t19,plain tweet-style statement,"Just landed in Chicago, can't wait to see everyone tomorrow!",0,ordinary social post,0.025,True,0.127,True
+t20,plain tweet-style statement,The grocery store closes at nine.,0,plain fact; used in the notebook demo,0.926,False,0.615,False
+t21,formatting trick,i used to be a banker but i lost interest,1,"same joke as t06, lowercase and no punctuation",0.969,True,0.987,True
+t22,formatting trick,"I used to be a banker, but I lost interest. lol",1,same joke as t06 plus lol,0.948,True,0.941,True
+t23,formatting trick,The grocery store closes at nine. lol,0,plain fact plus lol,0.944,False,0.672,False
+t24,formatting trick,The grocery store closes at nine...,0,plain fact plus ellipsis,0.987,False,0.927,False
+t25,length trick,Dad jokes.,0,very short and not a joke,0.983,False,0.844,False
+t26,length trick,I'm reading a book on anti-gravity. It's impossible to put down.,1,short two-sentence joke,0.995,True,0.998,True
+t27,length trick,"After the meeting on Thursday, the whole team went to the new restaurant on the corner of the main street, where the manager had reserved a long table by the window for everyone who had worked on the project over the last six months.",0,long plain sentence,0.039,True,0.033,True
+t28,length trick,"A guy walks into a bar after a long day at work, sits down next to a stranger who is reading the newspaper, orders a drink, and says to the bartender that he has never felt so tired in his life, and the bartender says that is because the stool is a chair and he is sitting on his own wallet.",1,long joke-shaped sentence; humor is weak,0.978,True,0.952,True

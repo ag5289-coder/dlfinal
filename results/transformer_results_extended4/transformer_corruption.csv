@@ -1,0 +1,11 @@
+model,corruption,reps,accuracy,humor_f1
+distilbert_full_seed0,original,1,0.923,0.938
+distilbert_lora_seed0,original,1,0.914,0.93
+distilbert_full_seed0,shuffle_words,5,0.882,0.903
+distilbert_lora_seed0,shuffle_words,5,0.856,0.878
+distilbert_full_seed0,first_half,1,0.801,0.83
+distilbert_lora_seed0,first_half,1,0.796,0.825
+distilbert_full_seed0,last_half,1,0.826,0.847
+distilbert_lora_seed0,last_half,1,0.813,0.833
+distilbert_full_seed0,strip_punct,1,0.892,0.912
+distilbert_lora_seed0,strip_punct,1,0.869,0.892

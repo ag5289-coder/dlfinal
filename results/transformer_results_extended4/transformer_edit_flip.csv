@@ -1,0 +1,7 @@
+edit,model,n_nonhumorous_texts,mean_score_before,mean_score_after,called_humorous_before,called_humorous_after
+prepend 'My wife said: ',distilbert_full_seed0,385,0.143,0.804,0.114,0.808
+prepend 'My wife said: ',distilbert_lora_seed0,385,0.143,0.717,0.101,0.735
+append ' lol',distilbert_full_seed0,385,0.143,0.111,0.114,0.086
+append ' lol',distilbert_lora_seed0,385,0.143,0.111,0.101,0.06
+final '.' becomes '?',distilbert_full_seed0,385,0.143,0.142,0.114,0.119
+final '.' becomes '?',distilbert_lora_seed0,385,0.143,0.144,0.101,0.099
