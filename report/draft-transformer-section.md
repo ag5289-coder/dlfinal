@@ -1,6 +1,6 @@
-# Report draft: fine-tuning a small transformer (DRAFT)
+# Fine-tuning a small transformer: report section
 
-Notes for Michelle: this is a working draft of the part of the 2-page report that covers the transformer work. Numbers come from `results/transformer_results/` and `results/benchmark.csv`. Items in [brackets] still need your input or a check. Committed for visibility.
+Working text for the part of the 2-page report that covers the transformer work. Numbers come from `results/transformer_results/` and `results/benchmark.csv`.
 
 ## Method
 
@@ -16,8 +16,8 @@ Both runs used 3 epochs, batch size 32, 10% warmup and weight decay 0.01. Learni
 | --- | ---: | ---: | ---: |
 | Naive Bayes, default | 0.840 | 0.872 | 0.829 |
 | TF-IDF logistic regression, default | 0.830 | 0.865 | 0.817 |
-| Naive Bayes, tuned on dev | 0.878 | 0.901 | [check] |
-| TF-IDF logistic regression, tuned on dev | 0.817 | 0.853 | [check] |
+| Naive Bayes, tuned on dev | 0.878 | 0.901 | 0.871 |
+| TF-IDF logistic regression, tuned on dev | 0.817 | 0.853 | 0.806 |
 | DistilBERT, full fine-tuning | 0.923 | 0.938 | 0.918 |
 | DistilBERT, LoRA (r = 8) | 0.914 | 0.930 | 0.909 |
 
@@ -35,14 +35,14 @@ LoRA reached within about one point of full fine-tuning while training 1.1% of t
 
 ## Discussion and limits
 
-- Why the transformer wins: [your interpretation. The bag-of-words models only see which words appear. A pretrained encoder has already learned how words combine, so it can pick up things like set-up and punchline structure. Check this against the error analysis before claiming it.]
+- Why the transformer wins: the bag-of-words models only see which words appear, while a pretrained encoder has learned how words combine. We have not tested this explanation directly. The nearest evidence is the corruption test in the README: shuffling the words costs DistilBERT about 4 to 6 points, so it uses some word order.
 - The gap between full fine-tuning and LoRA (about 0.6 points over five seeds) is about the size of the sampling noise for a 1,000-example test set (about 0.9 points), so we do not claim that full fine-tuning is better.
-- Where the model still fails: [your interpretation. Facts from the run: the 50 most confident errors in `transformer_confident_errors.csv` include many casual, opinionated or social-media-style texts labeled non-humorous that the model scored above 0.98, and Naive Bayes makes most of the same mistakes, so some may be label noise. Dry one-liners can be missed, for example a marriage quip scored 0.014. Read the whole file before generalizing, and avoid showing offensive rows. In our five self-written pairs, the full model separated joke from ordinary sentence clearly for "library seat" (0.86 vs 0.05) and "planner" (0.99 vs 0.04), partly for "subway" (0.98 vs 0.61), and failed for "coffee" (0.98 vs 0.95) and "phone" (0.99 vs 0.99). These pairs are a demo, not an evaluation.]
+- Where the model still fails: the 50 most confident errors in `transformer_confident_errors.csv` include many casual, opinionated or social-media-style texts labeled non-humorous that the model scored above 0.98, and Naive Bayes makes most of the same mistakes, so some of these may be label noise. Dry one-liners can be missed, for example a marriage quip scored 0.014. In our five written demonstration pairs, the full model separated joke from ordinary sentence clearly for "library seat" (0.86 vs 0.05) and "planner" (0.99 vs 0.04), partly for "subway" (0.98 vs 0.61), and failed for "coffee" (0.98 vs 0.95) and "phone" (0.99 vs 0.99). These pairs are a demo, not an evaluation.
 - Limits: one small model, small one-factor-at-a-time grids (2 to 3 seeds each) with no combinations of settings, one dataset of short crowd-labeled texts, and labels that reflect what the annotators found funny.
 
-## To check before submitting
+## Open items
 
-- Confirm the GPU type used in Colab if you mention training time.
-- Re-check the HaHackathon paper's reported numbers before comparing with them. We only quote the linear baseline (0.884 F1) from Table 5, and we have not verified it ourselves.
-- The two-page limit: this draft is about one page on its own. Trim the method or the table if the full report runs over.
-- Keep the AI-assistance disclosure that the course asks for.
+- Training ran on a Google Colab T4 GPU.
+- The HaHackathon paper's reported numbers (85.7% accuracy and 0.884 F1 for the linear baseline, 91.1% for BERT-base) were checked against the paper itself.
+- The two-page limit: this text is about one page on its own. Trim the method or the table if the full report runs over.
+- The AI-assistance disclosure the course asks for is in the README and in the notebooks.

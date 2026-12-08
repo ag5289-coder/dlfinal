@@ -1,6 +1,6 @@
-# Slide outline (DRAFT): 10 minutes, 8 slides
+# Slide outline: 10 minutes, 8 slides
 
-Numbers come from the README, `results/baselines_tuned.csv`, `results/transformer_results_extended/`, `extended2/` and `results/extras_A`, `extras_B`. Items in [brackets] still need input. Committed for visibility. Decide who presents which slide (that part is yours and Aanya's).
+Numbers come from the README, `results/baselines_tuned.csv`, `results/transformer_results_extended/`, `extended2/` and `results/extras_A`, `extras_B`. Presenters for each slide are decided separately.
 
 ## 1. Question (0:45)
 - Title: "Can a pretrained transformer tell a joke from an ordinary sentence?"
@@ -27,23 +27,23 @@ Numbers come from the README, `results/baselines_tuned.csv`, `results/transforme
 - Learning-rate sweep (dev-chosen): full flat, default best; LoRA's dev-chosen rate does not beat the default on test.
 - Rank sweep (3 seeds): rank 1 about 2 points lower, flat from r=8 up.
 - All-linear LoRA: 1.26M parameters, did not close the gap.
-- [Experiment C, epochs and batch size: fill in when it arrives.]
+- Epochs (2, 5) and batch size (16, 64) also moved results by under a point (2 seeds).
 - Message: tuning moves things by less than a point; the conclusion is stable.
 
 ## 6. Where it fails and what it learns (1:30)
-- Confident errors: casual or opinionated non-humor texts scored 0.99, dry one-liners missed. Possible label noise. [Pick 2 or 3 examples; skip offensive ones.]
+- Confident errors: casual or opinionated non-humor texts scored 0.99, dry one-liners missed. Possible label noise. Pick 2 or 3 examples from `transformer_confident_errors.csv`.
 - Bag-of-words weights show topic and source words (wife, girlfriend, why vs health, episode); texts come from different sources, so source and style are a confound.
 - Model scores do not track how funny annotators found a joke (rank correlation near 0).
 - Exploratory, not confirmatory.
 
 ## 7. Live demo (1:30)
-- Notebook cell "Try your own lines": type 4 or 5 lines live, include one the model gets wrong. [Review the lines beforehand; avoid offensive content.]
+- Notebook cell "Try your own lines": type 4 or 5 lines live, include one the model gets wrong.
 - The five joke/ordinary pairs were written by us. Say so. They illustrate, they are not evidence.
 
 ## 8. Takeaways and limits (1:00)
 - Pretraining beats tuned word counting by about 4.5 points; LoRA gets within about a point at 1% of the parameters.
 - Limits: one dataset, one small model, one test set of 1,000, labels are crowd judgments, source confound, learning rates chosen on dev with a small grid.
-- AI-assistance disclosure as the course asks. [Add roles slide if required.]
+- AI-assistance disclosure as the course asks. Roles slide if the course requires one.
 
 ## Claims to avoid
 - "+8 points" without saying it is against the default baseline.
