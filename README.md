@@ -264,6 +264,8 @@ The first command writes `results/baselines_tuned.csv` and `results/baseline_pre
 
 To try the model yourself, open [Humor Model.ipynb](Humor%20Model.ipynb) in Jupyter using the project Python environment. Run the first code cell to load the model. Under “Try a few lines,” paste one joke or sentence per line and run the cell. The notebook prints each line and its score.
 
+
+The trained DistilBERT model is not stored in this repository (it is about 257 MB). To score your own lines locally, run the export cell in [code/finetune_transformer.ipynb](code/finetune_transformer.ipynb) on Colab to make `humor_distilbert.zip`, unzip it to a folder named `humor_distilbert` in the repository root, then run `pip install torch transformers` and `python code/demo_local.py humor_distilbert`.
 `code/pilot.py` is a separate demo that makes a blind A/B ballot from a batch of five jokes. To try it, run:
 
 ```sh
